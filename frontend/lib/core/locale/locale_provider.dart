@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/error_text.dart';
 import 'locale_storage_provider.dart';
 
 const arabicLocale = Locale('ar');
@@ -15,12 +16,18 @@ const englishLocale = Locale('en');
 /// its initial value from storage instead of a fixed default.
 class LocaleController extends Notifier<Locale> {
   @override
-  Locale build() => ref.read(localeStorageProvider).locale ?? arabicLocale;
+  Locale build() {
+    final locale = ref.read(localeStorageProvider).locale ?? arabicLocale;
+    // Server errors follow the app language (core/errors/error_text.dart).
+    errorLanguageCode = locale.languageCode;
+    return locale;
+  }
 
   void toggle() => set(state == arabicLocale ? englishLocale : arabicLocale);
 
   void set(Locale locale) {
     state = locale;
+    errorLanguageCode = locale.languageCode;
     ref.read(localeStorageProvider).setLocale(locale);
   }
 }
