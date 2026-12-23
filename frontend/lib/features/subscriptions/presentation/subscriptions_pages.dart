@@ -97,23 +97,28 @@ class ClubSubscriptionsPage extends ConsumerWidget {
                   ),
                 ),
               ),
-            SliverFillRemaining(
-              hasScrollBody: true,
-              child: SubscriptionAsyncBody<ClubSubscriptionsOverview>(
-                value: overview,
-                onRetry: () => ref.invalidate(clubSubscriptionsProvider),
-                builder: (data) => data.items.isEmpty
-                    ? Center(child: Text(l10n.subscriptionsEmpty))
-                    : ListView.separated(
-                        padding: const EdgeInsets.all(16),
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: data.items.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 8),
-                        itemBuilder: (context, index) =>
-                            _RosterRow(row: data.items[index]),
-                      ),
+            // The rows are the page's own sliver, so they scroll with it: a
+            // nested list here showed one screenful and no way to the rest.
+            if (overview case AsyncData(value: final data)
+                when data.items.isNotEmpty)
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverList.separated(
+                  itemCount: data.items.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) =>
+                      _RosterRow(row: data.items[index]),
+                ),
+              )
+            else
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: SubscriptionAsyncBody<ClubSubscriptionsOverview>(
+                  value: overview,
+                  onRetry: () => ref.invalidate(clubSubscriptionsProvider),
+                  builder: (_) => Center(child: Text(l10n.subscriptionsEmpty)),
+                ),
               ),
-            ),
           ],
         ),
       ),
