@@ -30,6 +30,8 @@ export interface PushPayload {
   /** Tournaments only. */
   tournamentName?: string;
   tournamentId?: string;
+  /** Attendance only. */
+  trainingGroupId?: string;
 }
 
 /**

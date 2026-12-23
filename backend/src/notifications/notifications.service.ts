@@ -83,6 +83,7 @@ export class NotificationsService {
         subscriptionPlayerUserId: input.params.subscriptionPlayerUserId,
         tournamentName: input.params.tournamentName,
         tournamentId: input.params.tournamentId,
+        trainingGroupId: input.params.trainingGroupId,
       });
 
       return created;

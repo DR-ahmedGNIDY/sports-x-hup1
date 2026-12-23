@@ -17,7 +17,8 @@ enum CoachPermission {
   manageClubPlayers('MANAGE_CLUB_PLAYERS'),
   editClubProfile('EDIT_CLUB_PROFILE'),
   removeMembers('REMOVE_MEMBERS'),
-  manageTournaments('MANAGE_TOURNAMENTS');
+  manageTournaments('MANAGE_TOURNAMENTS'),
+  manageGroups('MANAGE_GROUPS');
 
   const CoachPermission(this.wireValue);
 

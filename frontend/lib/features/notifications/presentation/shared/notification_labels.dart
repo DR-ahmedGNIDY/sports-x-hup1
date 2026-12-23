@@ -56,6 +56,13 @@ String notificationText(AppLocalizations l10n, AppNotification notification) {
     NotificationType.tournamentResult => l10n.notificationTournamentResult(
       notification.tournament?.name ?? '',
     ),
+    NotificationType.attendanceAbsent => l10n.notificationAttendanceAbsent(
+      notification.event?.name ?? '',
+    ),
+    NotificationType.attendanceStreak => l10n.notificationAttendanceStreak(
+      actor,
+      notification.event?.name ?? '',
+    ),
     NotificationType.orderPlaced => l10n.notificationOrderPlaced(
       actor,
       notification.order?.number ?? '',

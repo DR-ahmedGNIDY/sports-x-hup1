@@ -11,6 +11,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { ClubPlayersService } from '../club-players/club-players.service';
 import { ClubsService } from '../clubs/clubs.service';
+import { toWhatsAppNumber } from '../common/whatsapp-number';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
   NotificationActorRole,
@@ -433,18 +434,10 @@ export class PlayerSubscriptionsService {
       this.users.findByIdOrThrow(playerUserId),
       this.clubPlayers.dialCodeFor(clubId, playerUserId),
     ]);
-    const raw =
-      profile.contact?.whatsapp || profile.contact?.phone || user.phone || '';
-    const trimmed = raw.trim();
-    if (!trimmed) return null;
-    if (trimmed.startsWith('+')) return trimmed.replace(/\D/g, '');
-    const digits = trimmed.replace(/\D/g, '');
-    if (digits.startsWith('00')) return digits.slice(2);
-    if (digits.startsWith('0')) {
-      const code = (dialCode || '+20').replace(/\D/g, '');
-      return code + digits.slice(1);
-    }
-    return digits;
+    return toWhatsAppNumber(
+      profile.contact?.whatsapp || profile.contact?.phone || user.phone,
+      dialCode,
+    );
   }
 
   private async requireOnRoster(clubId: string, playerUserId: string) {

@@ -34,6 +34,9 @@ import '../../features/invitations/presentation/club_invitations_page.dart';
 import '../../features/invitations/presentation/player_invitations_page.dart';
 import '../../features/notifications/presentation/notifications_page.dart';
 import '../../features/subscriptions/presentation/subscriptions_pages.dart';
+import '../../features/training_groups/presentation/attendance_pages.dart';
+import '../../features/training_groups/presentation/training_group_form_page.dart';
+import '../../features/training_groups/presentation/training_groups_pages.dart';
 import '../../features/tournaments/presentation/club_tournaments_pages.dart';
 import '../../features/tournaments/presentation/player_tournaments_pages.dart';
 import '../../features/tournaments/presentation/tournament_form_page.dart';
@@ -118,6 +121,7 @@ bool _isAdminRoute(String path) => path.startsWith('/admin/');
 bool _isClubRoute(String path) =>
     path.startsWith('/club/players') ||
     path.startsWith('/club/invitations') ||
+    path.startsWith('/club/groups') ||
     path.startsWith('/club/tournaments');
 
 // Managing a club's coaching staff is the club account's alone.
@@ -134,6 +138,7 @@ bool _isCoachRoute(String path) => path.startsWith('/coach/');
 // wandered in would meet a 403 instead of a screen.
 bool _isPlayerRoute(String path) =>
     path.startsWith('/player/invitations') ||
+    path.startsWith('/player/attendance') ||
     path.startsWith('/player/subscription') ||
     path.startsWith('/player/tournaments');
 
@@ -459,6 +464,58 @@ StatefulShellBranch _branchFor(AppBranch branch) {
               ),
             ),
           ),
+        ),
+      ],
+      AppBranch.clubGroups => [
+        GoRoute(
+          path: '/club/groups',
+          pageBuilder: (context, state) => fadePage(
+            state: state,
+            child: const ClubContextGate(child: TrainingGroupsPage()),
+          ),
+        ),
+        GoRoute(
+          path: '/club/groups/new',
+          pageBuilder: (context, state) => slidePage(
+            state: state,
+            child: const ClubContextGate(child: TrainingGroupFormPage()),
+          ),
+        ),
+        GoRoute(
+          path: '/club/groups/:id',
+          pageBuilder: (context, state) => slidePage(
+            state: state,
+            child: ClubContextGate(
+              child: TrainingGroupPage(groupId: state.pathParameters['id']!),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/club/groups/:id/edit',
+          pageBuilder: (context, state) => slidePage(
+            state: state,
+            child: ClubContextGate(
+              child: TrainingGroupFormPage(
+                groupId: state.pathParameters['id']!,
+              ),
+            ),
+          ),
+        ),
+        GoRoute(
+          path: '/club/groups/:id/sessions/:eventId',
+          pageBuilder: (context, state) => slidePage(
+            state: state,
+            child: ClubContextGate(
+              child: AttendancePage(eventId: state.pathParameters['eventId']!),
+            ),
+          ),
+        ),
+      ],
+      AppBranch.playerAttendance => [
+        GoRoute(
+          path: '/player/attendance',
+          pageBuilder: (context, state) =>
+              fadePage(state: state, child: const MyAttendancePage()),
         ),
       ],
       AppBranch.playerTournaments => [

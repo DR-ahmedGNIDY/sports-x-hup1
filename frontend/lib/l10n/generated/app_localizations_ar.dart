@@ -3675,4 +3675,243 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tournamentTeamColumn => 'الفريق';
+
+  @override
+  String get groupsTitle => 'المجموعات';
+
+  @override
+  String get groupNew => 'مجموعة جديدة';
+
+  @override
+  String get groupEdit => 'تعديل المجموعة';
+
+  @override
+  String get groupDelete => 'حذف المجموعة';
+
+  @override
+  String get groupDeleteConfirm =>
+      'هتتحذف المجموعة ومواعيدها الجاية من التقويم. الحضور اللي اتسجل قبل كده هيفضل في سجل اللاعيبة.';
+
+  @override
+  String get groupsEmpty =>
+      'لسه مفيش مجموعات. اعمل أول مجموعة، ومواعيدها هتنزل في التقويم لوحدها.';
+
+  @override
+  String get groupsEmptyForCoach => 'لسه مفيش مجموعات بتدربها في النادي ده.';
+
+  @override
+  String groupTodayTraining(String time) {
+    return 'تدريب النهارده، $time';
+  }
+
+  @override
+  String groupAttendanceMissing(String group) {
+    return '$group: الحضور لسه ماتسجلش';
+  }
+
+  @override
+  String groupPlayersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count لاعب',
+      few: '$count لاعيبة',
+      two: 'لاعبين',
+      one: 'لاعب واحد',
+      zero: 'مفيش لاعيبة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupMonthRate(int rate) {
+    return 'حضور الشهر $rate%';
+  }
+
+  @override
+  String get groupUnnamedCoach => 'مدرب بدون اسم';
+
+  @override
+  String get groupTabPlayers => 'اللاعيبة';
+
+  @override
+  String get groupTabAttendance => 'الحضور';
+
+  @override
+  String groupBornIn(String year) {
+    return 'مواليد $year';
+  }
+
+  @override
+  String get groupNoPlayers => 'لسه مفيش لاعيبة في المجموعة دي.';
+
+  @override
+  String get groupLatestSessions => 'آخر التدريبات';
+
+  @override
+  String get groupWhatsApp => 'واتساب';
+
+  @override
+  String get groupName => 'اسم المجموعة';
+
+  @override
+  String get groupNameHint => 'مثلًا: تحت 12 سنة';
+
+  @override
+  String get groupLocation => 'مكان التدريب';
+
+  @override
+  String get groupTimes => 'المواعيد الثابتة كل أسبوع';
+
+  @override
+  String get groupAddTime => 'ضيف ميعاد';
+
+  @override
+  String groupFrom(String time) {
+    return 'من $time';
+  }
+
+  @override
+  String groupTo(String time) {
+    return 'لـ $time';
+  }
+
+  @override
+  String get groupTimeOrder => 'ميعاد نهاية التدريب لازم يكون بعد بدايته.';
+
+  @override
+  String get groupFieldRequired => 'الخانة دي مطلوبة';
+
+  @override
+  String get groupCoaches => 'المدربين';
+
+  @override
+  String get groupNoCoaches => 'مفيش مدربين في النادي لسه. ممكن تضيفهم بعدين.';
+
+  @override
+  String get groupPickPlayers => 'اختار اللاعيبة';
+
+  @override
+  String groupPickDone(int count) {
+    return 'تم ($count)';
+  }
+
+  @override
+  String get groupSearchPlayer => 'ابحث باسم اللاعب';
+
+  @override
+  String groupSelectAll(int count) {
+    return 'اختار الكل ($count)';
+  }
+
+  @override
+  String get groupClubHasNoPlayers => 'مفيش لاعيبة في النادي لسه.';
+
+  @override
+  String get attendancePresent => 'حاضر';
+
+  @override
+  String get attendanceLate => 'متأخر';
+
+  @override
+  String get attendanceExcused => 'بعذر';
+
+  @override
+  String get attendanceAbsent => 'غايب';
+
+  @override
+  String get attendanceTitle => 'تسجيل الحضور';
+
+  @override
+  String get attendanceTake => 'سجّل الحضور';
+
+  @override
+  String get attendanceSave => 'احفظ الحضور';
+
+  @override
+  String get attendanceSaved => 'الحضور اتحفظ';
+
+  @override
+  String get attendanceAllPresent => 'الكل حاضر';
+
+  @override
+  String get attendanceRestPresent => 'الباقي حاضر';
+
+  @override
+  String attendanceCount(int attended, int total, int left) {
+    return 'حاضر $attended من $total، فاضل $left';
+  }
+
+  @override
+  String get attendanceTooEarly => 'الحضور بيتسجل يوم التدريب أو بعده.';
+
+  @override
+  String get attendanceRecorded => 'الحضور اتسجل';
+
+  @override
+  String get attendanceNotRecorded => 'الحضور لسه ماتسجلش';
+
+  @override
+  String get attendanceNoneThisMonth => 'مفيش حضور متسجل في الشهر ده.';
+
+  @override
+  String get attendanceStatRate => 'نسبة الحضور';
+
+  @override
+  String get attendanceStatSessions => 'تدريب اتسجل';
+
+  @override
+  String get attendanceStatFollowUp => 'محتاج متابعة';
+
+  @override
+  String get attendanceFollowUpTitle => 'غابوا 3 مرات أو أكتر ورا بعض';
+
+  @override
+  String attendanceStreak(int count) {
+    return 'غاب $count مرات ورا بعض';
+  }
+
+  @override
+  String attendanceWhatsApp(String name, String group) {
+    return 'أهلًا $name، لاحظنا غيابك عن تدريبات $group الأخيرة. طمّنا عليك، وهترجع إمتى؟';
+  }
+
+  @override
+  String get attendancePerPlayer => 'نسبة كل لاعب';
+
+  @override
+  String get myAttendanceTitle => 'حضوري';
+
+  @override
+  String myAttendanceCount(int attended, int total) {
+    return 'حضرت $attended من $total تدريب';
+  }
+
+  @override
+  String get myAttendanceNext => 'التدريب الجاي';
+
+  @override
+  String get myAttendanceLog => 'سجل الشهر';
+
+  @override
+  String get myAttendanceNoGroup => 'لسه مش مضاف لأي مجموعة تدريب.';
+
+  @override
+  String get monthPrevious => 'الشهر اللي فات';
+
+  @override
+  String get monthNext => 'الشهر الجاي';
+
+  @override
+  String get coachPermManageGroups => 'إدارة المجموعات والحضور';
+
+  @override
+  String notificationAttendanceAbsent(String group) {
+    return 'اتسجّلت غايب عن تدريب $group.';
+  }
+
+  @override
+  String notificationAttendanceStreak(String name, String group) {
+    return '$name غاب 3 مرات ورا بعض عن تدريب $group.';
+  }
 }

@@ -8,6 +8,7 @@ import { ClubMembership } from '../invitations/schemas/club-membership.schema';
 import { ClubPlayerInvitation } from '../invitations/schemas/club-player-invitation.schema';
 import { SavedPlayer } from '../saved-players/schemas/saved-player.schema';
 import { StoreOrder } from '../store/schemas/order.schema';
+import { TrainingGroup } from '../training-groups/schemas/training-group.schema';
 
 // The part of account deletion that lives between two accounts rather than
 // inside one: invitations, memberships, bookmarks, a club's calendar, store
@@ -33,6 +34,8 @@ export class AccountRelationsCleanupService {
     private readonly calendarEventModel: Model<CalendarEvent>,
     @InjectModel(StoreOrder.name)
     private readonly orderModel: Model<StoreOrder>,
+    @InjectModel(TrainingGroup.name)
+    private readonly trainingGroupModel: Model<TrainingGroup>,
   ) {}
 
   /**
@@ -102,6 +105,17 @@ export class AccountRelationsCleanupService {
             ),
           ]
         : []),
+      // A club's training groups go with it; a player or coach comes off
+      // every group, and a player's attendance goes with their account.
+      this.trainingGroupModel.deleteMany({ clubUserId: id }),
+      this.trainingGroupModel.updateMany(
+        { $or: [{ playerUserIds: id }, { coachUserIds: id }] },
+        { $pull: { playerUserIds: id, coachUserIds: id } },
+      ),
+      this.calendarEventModel.updateMany(
+        { 'attendance.playerUserId': id },
+        { $pull: { attendance: { playerUserId: id } } },
+      ),
       // Orders are the merchant's sales records (what was sold, to which
       // address, for how much), so they are kept — but no longer tied to
       // the account, exactly like a guest checkout.

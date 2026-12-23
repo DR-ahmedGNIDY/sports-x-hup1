@@ -44,6 +44,12 @@ enum AppBranch {
     icon: Icons.emoji_events_outlined,
     selectedIcon: Icons.emoji_events,
   ),
+  // The player's own training attendance.
+  playerAttendance(
+    rootPath: '/player/attendance',
+    icon: Icons.fact_check_outlined,
+    selectedIcon: Icons.fact_check,
+  ),
   // The player's own academy subscription.
   playerSubscription(
     rootPath: '/player/subscription',
@@ -70,6 +76,12 @@ enum AppBranch {
     rootPath: '/club/tournaments',
     icon: Icons.emoji_events_outlined,
     selectedIcon: Icons.emoji_events,
+  ),
+  // Training groups and their attendance (the club and its coaches).
+  clubGroups(
+    rootPath: '/club/groups',
+    icon: Icons.fact_check_outlined,
+    selectedIcon: Icons.fact_check,
   ),
   // Players' academy subscriptions and payments (club account only).
   clubSubscriptions(
@@ -180,6 +192,8 @@ enum AppBranch {
     playerProfile => l10n.dashboardMyProfile,
     playerSkills => l10n.skillsSectionTitle,
     playerInvitations => l10n.invitationsTitle,
+    playerAttendance => l10n.myAttendanceTitle,
+    clubGroups => l10n.groupsTitle,
     playerSubscription => l10n.mySubscriptionTitle,
     playerTournaments => l10n.tournamentsTitle,
     clubTournaments => l10n.tournamentsTitle,
@@ -300,6 +314,14 @@ final Map<String, AppRouteMeta> _routeMeta = {
     parentPath: AppBranch.clubTournaments.rootPath,
   ),
   '/player/tournaments': AppRouteMeta(title: (l10n) => l10n.tournamentsTitle),
+  '/club/groups': AppRouteMeta(title: (l10n) => l10n.groupsTitle),
+  '/club/groups/new': AppRouteMeta(
+    title: (l10n) => l10n.groupNew,
+    parentPath: AppBranch.clubGroups.rootPath,
+  ),
+  '/player/attendance': AppRouteMeta(
+    title: (l10n) => l10n.myAttendanceTitle,
+  ),
   '/club/subscriptions': AppRouteMeta(
     title: (l10n) => l10n.subscriptionsTitle,
   ),
@@ -385,6 +407,21 @@ AppRouteMeta? routeMetaFor(String path) {
       parentPath: editing
           ? path.substring(0, path.length - 5)
           : AppBranch.clubTournaments.rootPath,
+    );
+  }
+  if (path.startsWith('/club/groups/')) {
+    // /club/groups/:id, …/edit, …/sessions/:eventId
+    final parts = path.split('/');
+    final nested = parts.length > 4;
+    return AppRouteMeta(
+      title: (l10n) => !nested
+          ? l10n.groupsTitle
+          : parts[4] == 'edit'
+          ? l10n.groupEdit
+          : l10n.attendanceTitle,
+      parentPath: nested
+          ? '/club/groups/${parts[3]}'
+          : AppBranch.clubGroups.rootPath,
     );
   }
   if (path.startsWith('/player/tournaments/')) {
@@ -479,6 +516,7 @@ List<AppBranch> overflowBranchesFor(UserRole? role) {
     // not. `/notifications` stays a real route, reached from the bell's
     // panel.
     UserRole.club => const [
+      AppBranch.clubGroups,
       AppBranch.search,
       AppBranch.clubTournaments,
       AppBranch.clubSubscriptions,
@@ -494,12 +532,14 @@ List<AppBranch> overflowBranchesFor(UserRole? role) {
     UserRole.player => const [
       AppBranch.playerInvitations,
       AppBranch.playerTournaments,
+      AppBranch.playerAttendance,
       AppBranch.playerSubscription,
       AppBranch.calendar,
       AppBranch.store,
       AppBranch.settings,
     ],
     UserRole.coach => const [
+      AppBranch.clubGroups,
       AppBranch.clubPlayers,
       AppBranch.clubTournaments,
       AppBranch.clubInvitations,

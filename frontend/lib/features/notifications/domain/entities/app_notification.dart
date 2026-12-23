@@ -19,7 +19,9 @@ enum NotificationType {
   subscriptionExpired('SUBSCRIPTION_EXPIRED'),
   subscriptionReminder('SUBSCRIPTION_REMINDER'),
   tournamentScheduled('TOURNAMENT_SCHEDULED'),
-  tournamentResult('TOURNAMENT_RESULT');
+  tournamentResult('TOURNAMENT_RESULT'),
+  attendanceAbsent('ATTENDANCE_ABSENT'),
+  attendanceStreak('ATTENDANCE_STREAK');
 
   const NotificationType(this.wireValue);
 
@@ -43,7 +45,8 @@ enum NotificationEntityType {
   storeOrder('STORE_ORDER'),
   playerSubscription('PLAYER_SUBSCRIPTION'),
   tournament('TOURNAMENT'),
-  tournamentFixture('TOURNAMENT_FIXTURE');
+  tournamentFixture('TOURNAMENT_FIXTURE'),
+  trainingGroup('TRAINING_GROUP');
 
   const NotificationEntityType(this.wireValue);
 
@@ -146,6 +149,7 @@ class AppNotification {
     this.order,
     this.subscription,
     this.tournament,
+    this.trainingGroupId,
   });
 
   final String id;
@@ -161,6 +165,9 @@ class AppNotification {
 
   /// Tournaments only.
   final NotificationTournamentDetails? tournament;
+
+  /// Attendance only. The group's name is [event]'s.
+  final String? trainingGroupId;
 
   /// What to open when this is tapped.
   final NotificationEntityType? entityType;

@@ -178,6 +178,15 @@ const Map<String, String> _exact = {
   'Shipping zone not found.': 'منطقة الشحن مش موجودة.',
   'Social link not found.': 'الرابط مش موجود.',
   'Subscription not found.': 'الاشتراك مش موجود.',
+  'Training group not found.': 'المجموعة دي مش موجودة أو اتحذفت.',
+  'Training session not found.': 'التدريب ده مش موجود أو اتحذف.',
+  'You do not coach this group.': 'أنت مش مدرب المجموعة دي.',
+  'This player is not in this group.': 'اللاعب ده مش في المجموعة دي.',
+  'Attendance can only be recorded on or after the training day.':
+      'الحضور بيتسجل يوم التدريب أو بعده.',
+  'Training must end after it starts.':
+      'ميعاد نهاية التدريب لازم يكون بعد بدايته.',
+  'The same training time is listed twice.': 'نفس الميعاد متكرر مرتين.',
   'Tournament not found.': 'البطولة مش موجودة.',
   'Video not found.': 'الفيديو مش موجود.',
   'City not found in this governorate.': 'المدينة مش موجودة في المحافظة دي.',

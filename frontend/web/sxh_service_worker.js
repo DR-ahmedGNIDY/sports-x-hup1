@@ -204,6 +204,8 @@ const PUSH_STRINGS = {
     SUBSCRIPTION_REMINDER: (club) => `${club} بيفكّرك تجدّد اشتراكك.`,
     TOURNAMENT_SCHEDULED: (club, name) => `${club} نشر جدول ${name}.`,
     TOURNAMENT_RESULT: (name) => `اتسجّلت نتيجة مباراتك في ${name}.`,
+    ATTENDANCE_ABSENT: (group) => `اتسجّلت غايب عن تدريب ${group}.`,
+    ATTENDANCE_STREAK: (name, group) => `${name} غاب 3 مرات ورا بعض عن تدريب ${group}.`,
     eventMatch: 'مباراة',
     eventTraining: 'تدريب',
     eventOther: 'نشاط',
@@ -228,6 +230,8 @@ const PUSH_STRINGS = {
     SUBSCRIPTION_REMINDER: (club) => `${club} is reminding you to renew your subscription.`,
     TOURNAMENT_SCHEDULED: (club, name) => `${club} published the ${name} schedule.`,
     TOURNAMENT_RESULT: (name) => `A result was recorded for your match in ${name}.`,
+    ATTENDANCE_ABSENT: (group) => `You were marked absent from ${group} training.`,
+    ATTENDANCE_STREAK: (name, group) => `${name} missed 3 ${group} trainings in a row.`,
     eventMatch: 'a match',
     eventTraining: 'a training session',
     eventOther: 'an activity',
@@ -286,6 +290,10 @@ function pushBody(data) {
     (isClub ? s.fallbackClub : s.fallbackPlayer);
 
   switch (data.type) {
+    case 'ATTENDANCE_ABSENT':
+      return s.ATTENDANCE_ABSENT(data.eventName || '');
+    case 'ATTENDANCE_STREAK':
+      return s.ATTENDANCE_STREAK(name, data.eventName || '');
     case 'INVITATION_RECEIVED':
       return isClub
         ? s.INVITATION_RECEIVED_CLUB(name)
@@ -319,6 +327,12 @@ function pushPath(data) {
     return data.tournamentId
       ? `/player/tournaments/${data.tournamentId}`
       : '/player/tournaments';
+  }
+  if (data.type === 'ATTENDANCE_ABSENT') return '/player/attendance';
+  if (data.type === 'ATTENDANCE_STREAK') {
+    return data.trainingGroupId
+      ? `/club/groups/${data.trainingGroupId}`
+      : '/club/groups';
   }
   if (data.type && data.type.startsWith('SUBSCRIPTION_')) {
     if (data.actorRole === 'CLUB') return '/player/subscription';

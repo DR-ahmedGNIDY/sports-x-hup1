@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../player/application/public_player_profile_provider.dart';
 import '../../../player/domain/entities/football_position.dart';
 import '../../../coach/application/coach_providers.dart';
@@ -55,6 +57,16 @@ class EventDetailBody extends ConsumerWidget {
               onPressed: () => showRosterPoolSheet(context, ref: ref, event: event),
               child: const Text('أكمل التسجيل'),
             ),
+          if (isClub && event.groupId != null && _isTodayOrPast) ...[
+            FilledButton.icon(
+              onPressed: () => context.go(
+                '/club/groups/${event.groupId}/sessions/${event.id}',
+              ),
+              icon: const Icon(Icons.fact_check_outlined),
+              label: Text(AppLocalizations.of(context)!.attendanceTake),
+            ),
+            const SizedBox(height: 16),
+          ],
           if (event.isConfirmed) ...[
             const Text('التشكيلة', style: TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -79,6 +91,12 @@ class EventDetailBody extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  bool get _isTodayOrPast {
+    final now = DateTime.now();
+    return !DateTime(event.date.year, event.date.month, event.date.day)
+        .isAfter(DateTime(now.year, now.month, now.day));
   }
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {

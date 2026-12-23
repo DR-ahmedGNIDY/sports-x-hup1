@@ -30,6 +30,10 @@ import {
   SavedPlayer,
   SavedPlayerSchema,
 } from '../saved-players/schemas/saved-player.schema';
+import {
+  TrainingGroup,
+  TrainingGroupSchema,
+} from '../training-groups/schemas/training-group.schema';
 import { StoreOrder, StoreOrderSchema } from '../store/schemas/order.schema';
 import { VideosModule } from '../videos/videos.module';
 import { AccountRelationsCleanupService } from './account-relations-cleanup.service';
@@ -50,6 +54,7 @@ import { UsersService } from './users.service';
       { name: SavedPlayer.name, schema: SavedPlayerSchema },
       { name: CalendarEvent.name, schema: CalendarEventSchema },
       { name: StoreOrder.name, schema: StoreOrderSchema },
+      { name: TrainingGroup.name, schema: TrainingGroupSchema },
     ]),
     // None of these import UsersModule (or AuthModule, which does), so
     // pulling them in here to cascade-delete a user's data on account

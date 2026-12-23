@@ -14,6 +14,8 @@ export function toCalendarEventView(event: CalendarEventDocument) {
     recurrenceGroupId: event.recurrenceGroupId?.toString(),
     opponentName: event.opponentName,
     rosterBirthYear: event.rosterBirthYear ?? null,
+    groupId: event.groupId?.toString(),
+    groupName: event.groupName,
     participants: event.participants.map((p) => ({
       playerId: p.playerId.toString(),
       position: p.position,

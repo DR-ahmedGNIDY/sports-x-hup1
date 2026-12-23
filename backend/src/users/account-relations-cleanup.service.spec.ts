@@ -24,6 +24,7 @@ describe('AccountRelationsCleanupService', () => {
       savedPlayer: fakeModel(),
       calendarEvent: fakeModel([{ _id: eventId }]),
       order: fakeModel(),
+      trainingGroup: fakeModel(),
     };
     const service = new AccountRelationsCleanupService(
       models.playerInvitation as never,
@@ -33,6 +34,7 @@ describe('AccountRelationsCleanupService', () => {
       models.savedPlayer as never,
       models.calendarEvent as never,
       models.order as never,
+      models.trainingGroup as never,
     );
     return {
       service,
@@ -68,6 +70,25 @@ describe('AccountRelationsCleanupService', () => {
     expect(result).toEqual(ids);
   });
 
+  it('drops a club’s groups and takes a member off everyone else’s', async () => {
+    const { service, models } = build();
+
+    await service.deleteAllForUser(userId);
+
+    const id = new Types.ObjectId(userId);
+    expect(models.trainingGroup.deleteMany).toHaveBeenCalledWith({
+      clubUserId: id,
+    });
+    expect(models.trainingGroup.updateMany).toHaveBeenCalledWith(
+      { $or: [{ playerUserIds: id }, { coachUserIds: id }] },
+      { $pull: { playerUserIds: id, coachUserIds: id } },
+    );
+    expect(models.calendarEvent.updateMany).toHaveBeenCalledWith(
+      { 'attendance.playerUserId': id },
+      { $pull: { attendance: { playerUserId: id } } },
+    );
+  });
+
   it('keeps store orders but unlinks them from the account', async () => {
     const { service, models } = build();
 
@@ -84,7 +105,10 @@ describe('AccountRelationsCleanupService', () => {
     const { service, models } = build();
 
     await service.deleteAllForUser(userId);
-    expect(models.calendarEvent.updateMany).not.toHaveBeenCalled();
+    expect(models.calendarEvent.updateMany).not.toHaveBeenCalledWith(
+      expect.anything(),
+      { $pull: expect.objectContaining({ participants: expect.anything() }) },
+    );
 
     const profileId = new Types.ObjectId();
     await service.deleteAllForUser(userId, profileId);

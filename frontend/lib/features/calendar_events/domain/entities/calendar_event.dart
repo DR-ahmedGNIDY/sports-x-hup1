@@ -72,7 +72,13 @@ class CalendarEvent {
     this.participants = const [],
     this.confirmedAt,
     this.matchStats = const [],
+    this.groupId,
+    this.groupName,
   });
+
+  /// Set on a training group's session.
+  final String? groupId;
+  final String? groupName;
 
   final String id;
   final String clubUserId;
@@ -111,6 +117,8 @@ class CalendarEvent {
     if (type == CalendarEventType.match && opponentName != null && opponentName!.isNotEmpty) {
       return opponentName!;
     }
-    return typeLabel?.call(type) ?? type.wireValue;
+    final label = typeLabel?.call(type) ?? type.wireValue;
+    final group = groupName;
+    return group == null || group.isEmpty ? label : '$label — $group';
   }
 }

@@ -17,6 +17,10 @@ export enum NotificationType {
   // result.
   TOURNAMENT_SCHEDULED = 'TOURNAMENT_SCHEDULED',
   TOURNAMENT_RESULT = 'TOURNAMENT_RESULT',
+  // To the player: marked absent from a training. To the club and the
+  // group's coaches: a player missed several in a row.
+  ATTENDANCE_ABSENT = 'ATTENDANCE_ABSENT',
+  ATTENDANCE_STREAK = 'ATTENDANCE_STREAK',
 }
 
 // One value today. It exists so the dedupe index and the client's "what do I
@@ -32,6 +36,7 @@ export enum NotificationEntityType {
   PLAYER_SUBSCRIPTION = 'PLAYER_SUBSCRIPTION',
   TOURNAMENT = 'TOURNAMENT',
   TOURNAMENT_FIXTURE = 'TOURNAMENT_FIXTURE',
+  TRAINING_GROUP = 'TRAINING_GROUP',
 }
 
 /** Whose name a notification names. */
@@ -81,6 +86,9 @@ export interface NotificationParams {
   // result is the match, not the tournament).
   tournamentName?: string;
   tournamentId?: string;
+
+  // Attendance only: the group the tap opens. Its name is `eventName`.
+  trainingGroupId?: string;
 }
 
 @Schema({ timestamps: true, collection: 'notifications' })

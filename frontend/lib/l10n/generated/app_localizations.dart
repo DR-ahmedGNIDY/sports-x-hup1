@@ -6845,6 +6845,402 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الفريق'**
   String get tournamentTeamColumn;
+
+  /// No description provided for @groupsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموعات'**
+  String get groupsTitle;
+
+  /// No description provided for @groupNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعة جديدة'**
+  String get groupNew;
+
+  /// No description provided for @groupEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل المجموعة'**
+  String get groupEdit;
+
+  /// No description provided for @groupDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المجموعة'**
+  String get groupDelete;
+
+  /// No description provided for @groupDeleteConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتتحذف المجموعة ومواعيدها الجاية من التقويم. الحضور اللي اتسجل قبل كده هيفضل في سجل اللاعيبة.'**
+  String get groupDeleteConfirm;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش مجموعات. اعمل أول مجموعة، ومواعيدها هتنزل في التقويم لوحدها.'**
+  String get groupsEmpty;
+
+  /// No description provided for @groupsEmptyForCoach.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش مجموعات بتدربها في النادي ده.'**
+  String get groupsEmptyForCoach;
+
+  /// No description provided for @groupTodayTraining.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدريب النهارده، {time}'**
+  String groupTodayTraining(String time);
+
+  /// No description provided for @groupAttendanceMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'{group}: الحضور لسه ماتسجلش'**
+  String groupAttendanceMissing(String group);
+
+  /// No description provided for @groupPlayersCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{مفيش لاعيبة} =1{لاعب واحد} =2{لاعبين} few{{count} لاعيبة} other{{count} لاعب}}'**
+  String groupPlayersCount(int count);
+
+  /// No description provided for @groupMonthRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضور الشهر {rate}%'**
+  String groupMonthRate(int rate);
+
+  /// No description provided for @groupUnnamedCoach.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدرب بدون اسم'**
+  String get groupUnnamedCoach;
+
+  /// No description provided for @groupTabPlayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللاعيبة'**
+  String get groupTabPlayers;
+
+  /// No description provided for @groupTabAttendance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور'**
+  String get groupTabAttendance;
+
+  /// No description provided for @groupBornIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواليد {year}'**
+  String groupBornIn(String year);
+
+  /// No description provided for @groupNoPlayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مفيش لاعيبة في المجموعة دي.'**
+  String get groupNoPlayers;
+
+  /// No description provided for @groupLatestSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر التدريبات'**
+  String get groupLatestSessions;
+
+  /// No description provided for @groupWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get groupWhatsApp;
+
+  /// No description provided for @groupName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المجموعة'**
+  String get groupName;
+
+  /// No description provided for @groupNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا: تحت 12 سنة'**
+  String get groupNameHint;
+
+  /// No description provided for @groupLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان التدريب'**
+  String get groupLocation;
+
+  /// No description provided for @groupTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد الثابتة كل أسبوع'**
+  String get groupTimes;
+
+  /// No description provided for @groupAddTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف ميعاد'**
+  String get groupAddTime;
+
+  /// No description provided for @groupFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {time}'**
+  String groupFrom(String time);
+
+  /// No description provided for @groupTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'لـ {time}'**
+  String groupTo(String time);
+
+  /// No description provided for @groupTimeOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميعاد نهاية التدريب لازم يكون بعد بدايته.'**
+  String get groupTimeOrder;
+
+  /// No description provided for @groupFieldRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخانة دي مطلوبة'**
+  String get groupFieldRequired;
+
+  /// No description provided for @groupCoaches.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدربين'**
+  String get groupCoaches;
+
+  /// No description provided for @groupNoCoaches.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش مدربين في النادي لسه. ممكن تضيفهم بعدين.'**
+  String get groupNoCoaches;
+
+  /// No description provided for @groupPickPlayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار اللاعيبة'**
+  String get groupPickPlayers;
+
+  /// No description provided for @groupPickDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم ({count})'**
+  String groupPickDone(int count);
+
+  /// No description provided for @groupSearchPlayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم اللاعب'**
+  String get groupSearchPlayer;
+
+  /// No description provided for @groupSelectAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الكل ({count})'**
+  String groupSelectAll(int count);
+
+  /// No description provided for @groupClubHasNoPlayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش لاعيبة في النادي لسه.'**
+  String get groupClubHasNoPlayers;
+
+  /// No description provided for @attendancePresent.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاضر'**
+  String get attendancePresent;
+
+  /// No description provided for @attendanceLate.
+  ///
+  /// In ar, this message translates to:
+  /// **'متأخر'**
+  String get attendanceLate;
+
+  /// No description provided for @attendanceExcused.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعذر'**
+  String get attendanceExcused;
+
+  /// No description provided for @attendanceAbsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'غايب'**
+  String get attendanceAbsent;
+
+  /// No description provided for @attendanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الحضور'**
+  String get attendanceTitle;
+
+  /// No description provided for @attendanceTake.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل الحضور'**
+  String get attendanceTake;
+
+  /// No description provided for @attendanceSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ الحضور'**
+  String get attendanceSave;
+
+  /// No description provided for @attendanceSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور اتحفظ'**
+  String get attendanceSaved;
+
+  /// No description provided for @attendanceAllPresent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل حاضر'**
+  String get attendanceAllPresent;
+
+  /// No description provided for @attendanceRestPresent.
+  ///
+  /// In ar, this message translates to:
+  /// **'الباقي حاضر'**
+  String get attendanceRestPresent;
+
+  /// No description provided for @attendanceCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاضر {attended} من {total}، فاضل {left}'**
+  String attendanceCount(int attended, int total, int left);
+
+  /// No description provided for @attendanceTooEarly.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور بيتسجل يوم التدريب أو بعده.'**
+  String get attendanceTooEarly;
+
+  /// No description provided for @attendanceRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور اتسجل'**
+  String get attendanceRecorded;
+
+  /// No description provided for @attendanceNotRecorded.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور لسه ماتسجلش'**
+  String get attendanceNotRecorded;
+
+  /// No description provided for @attendanceNoneThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حضور متسجل في الشهر ده.'**
+  String get attendanceNoneThisMonth;
+
+  /// No description provided for @attendanceStatRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الحضور'**
+  String get attendanceStatRate;
+
+  /// No description provided for @attendanceStatSessions.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدريب اتسجل'**
+  String get attendanceStatSessions;
+
+  /// No description provided for @attendanceStatFollowUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتاج متابعة'**
+  String get attendanceStatFollowUp;
+
+  /// No description provided for @attendanceFollowUpTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'غابوا 3 مرات أو أكتر ورا بعض'**
+  String get attendanceFollowUpTitle;
+
+  /// No description provided for @attendanceStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'غاب {count} مرات ورا بعض'**
+  String attendanceStreak(int count);
+
+  /// No description provided for @attendanceWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلًا {name}، لاحظنا غيابك عن تدريبات {group} الأخيرة. طمّنا عليك، وهترجع إمتى؟'**
+  String attendanceWhatsApp(String name, String group);
+
+  /// No description provided for @attendancePerPlayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة كل لاعب'**
+  String get attendancePerPlayer;
+
+  /// No description provided for @myAttendanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضوري'**
+  String get myAttendanceTitle;
+
+  /// No description provided for @myAttendanceCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضرت {attended} من {total} تدريب'**
+  String myAttendanceCount(int attended, int total);
+
+  /// No description provided for @myAttendanceNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التدريب الجاي'**
+  String get myAttendanceNext;
+
+  /// No description provided for @myAttendanceLog.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل الشهر'**
+  String get myAttendanceLog;
+
+  /// No description provided for @myAttendanceNoGroup.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه مش مضاف لأي مجموعة تدريب.'**
+  String get myAttendanceNoGroup;
+
+  /// No description provided for @monthPrevious.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر اللي فات'**
+  String get monthPrevious;
+
+  /// No description provided for @monthNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر الجاي'**
+  String get monthNext;
+
+  /// No description provided for @coachPermManageGroups.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة المجموعات والحضور'**
+  String get coachPermManageGroups;
+
+  /// No description provided for @notificationAttendanceAbsent.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتسجّلت غايب عن تدريب {group}.'**
+  String notificationAttendanceAbsent(String group);
+
+  /// No description provided for @notificationAttendanceStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} غاب 3 مرات ورا بعض عن تدريب {group}.'**
+  String notificationAttendanceStreak(String name, String group);
 }
 
 class _AppLocalizationsDelegate

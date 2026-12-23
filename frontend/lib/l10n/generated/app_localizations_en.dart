@@ -3714,4 +3714,244 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tournamentTeamColumn => 'Team';
+
+  @override
+  String get groupsTitle => 'Groups';
+
+  @override
+  String get groupNew => 'New group';
+
+  @override
+  String get groupEdit => 'Edit group';
+
+  @override
+  String get groupDelete => 'Delete group';
+
+  @override
+  String get groupDeleteConfirm =>
+      'The group and its upcoming sessions will be removed from the calendar. Attendance already taken stays on the players’ records.';
+
+  @override
+  String get groupsEmpty =>
+      'No groups yet. Create the first one and its sessions go on the calendar by themselves.';
+
+  @override
+  String get groupsEmptyForCoach =>
+      'You don’t coach any groups at this club yet.';
+
+  @override
+  String groupTodayTraining(String time) {
+    return 'Today’s training, $time';
+  }
+
+  @override
+  String groupAttendanceMissing(String group) {
+    return '$group: attendance not taken yet';
+  }
+
+  @override
+  String groupPlayersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count players',
+      one: '1 player',
+      zero: 'No players',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupMonthRate(int rate) {
+    return '$rate% this month';
+  }
+
+  @override
+  String get groupUnnamedCoach => 'Unnamed coach';
+
+  @override
+  String get groupTabPlayers => 'Players';
+
+  @override
+  String get groupTabAttendance => 'Attendance';
+
+  @override
+  String groupBornIn(String year) {
+    return 'Born $year';
+  }
+
+  @override
+  String get groupNoPlayers => 'No players in this group yet.';
+
+  @override
+  String get groupLatestSessions => 'Latest sessions';
+
+  @override
+  String get groupWhatsApp => 'WhatsApp';
+
+  @override
+  String get groupName => 'Group name';
+
+  @override
+  String get groupNameHint => 'e.g. Under 12';
+
+  @override
+  String get groupLocation => 'Training location';
+
+  @override
+  String get groupTimes => 'Weekly training times';
+
+  @override
+  String get groupAddTime => 'Add a time';
+
+  @override
+  String groupFrom(String time) {
+    return 'From $time';
+  }
+
+  @override
+  String groupTo(String time) {
+    return 'to $time';
+  }
+
+  @override
+  String get groupTimeOrder => 'Training must end after it starts.';
+
+  @override
+  String get groupFieldRequired => 'This field is required';
+
+  @override
+  String get groupCoaches => 'Coaches';
+
+  @override
+  String get groupNoCoaches =>
+      'No coaches on your staff yet. You can add them later.';
+
+  @override
+  String get groupPickPlayers => 'Choose players';
+
+  @override
+  String groupPickDone(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get groupSearchPlayer => 'Search by name';
+
+  @override
+  String groupSelectAll(int count) {
+    return 'Select all ($count)';
+  }
+
+  @override
+  String get groupClubHasNoPlayers => 'The club has no players yet.';
+
+  @override
+  String get attendancePresent => 'Present';
+
+  @override
+  String get attendanceLate => 'Late';
+
+  @override
+  String get attendanceExcused => 'Excused';
+
+  @override
+  String get attendanceAbsent => 'Absent';
+
+  @override
+  String get attendanceTitle => 'Take attendance';
+
+  @override
+  String get attendanceTake => 'Take attendance';
+
+  @override
+  String get attendanceSave => 'Save attendance';
+
+  @override
+  String get attendanceSaved => 'Attendance saved';
+
+  @override
+  String get attendanceAllPresent => 'Everyone present';
+
+  @override
+  String get attendanceRestPresent => 'The rest present';
+
+  @override
+  String attendanceCount(int attended, int total, int left) {
+    return '$attended of $total present, $left left';
+  }
+
+  @override
+  String get attendanceTooEarly =>
+      'Attendance opens on the day of the session.';
+
+  @override
+  String get attendanceRecorded => 'Attendance taken';
+
+  @override
+  String get attendanceNotRecorded => 'Attendance not taken';
+
+  @override
+  String get attendanceNoneThisMonth => 'No attendance recorded this month.';
+
+  @override
+  String get attendanceStatRate => 'Attendance';
+
+  @override
+  String get attendanceStatSessions => 'Sessions taken';
+
+  @override
+  String get attendanceStatFollowUp => 'To follow up';
+
+  @override
+  String get attendanceFollowUpTitle => 'Absent 3 or more times in a row';
+
+  @override
+  String attendanceStreak(int count) {
+    return 'Absent $count times in a row';
+  }
+
+  @override
+  String attendanceWhatsApp(String name, String group) {
+    return 'Hi $name, we noticed you missed the last $group sessions. Is everything OK, and when will you be back?';
+  }
+
+  @override
+  String get attendancePerPlayer => 'By player';
+
+  @override
+  String get myAttendanceTitle => 'My attendance';
+
+  @override
+  String myAttendanceCount(int attended, int total) {
+    return 'You attended $attended of $total sessions';
+  }
+
+  @override
+  String get myAttendanceNext => 'Next session';
+
+  @override
+  String get myAttendanceLog => 'This month';
+
+  @override
+  String get myAttendanceNoGroup => 'You’re not in a training group yet.';
+
+  @override
+  String get monthPrevious => 'Previous month';
+
+  @override
+  String get monthNext => 'Next month';
+
+  @override
+  String get coachPermManageGroups => 'Manage groups and attendance';
+
+  @override
+  String notificationAttendanceAbsent(String group) {
+    return 'You were marked absent from $group training.';
+  }
+
+  @override
+  String notificationAttendanceStreak(String name, String group) {
+    return '$name missed 3 $group trainings in a row.';
+  }
 }

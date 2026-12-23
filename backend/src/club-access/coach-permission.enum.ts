@@ -19,6 +19,11 @@ export enum CoachPermission {
   REMOVE_MEMBERS = 'REMOVE_MEMBERS',
   /** Create and run the club's tournaments: draw, schedule, results. */
   MANAGE_TOURNAMENTS = 'MANAGE_TOURNAMENTS',
+  /**
+   * Create and edit training groups, and take attendance for any of them.
+   * A group's own coaches take its attendance without this.
+   */
+  MANAGE_GROUPS = 'MANAGE_GROUPS',
 }
 
 export const ALL_COACH_PERMISSIONS = Object.values(CoachPermission);

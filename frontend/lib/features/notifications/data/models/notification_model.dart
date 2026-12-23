@@ -30,6 +30,7 @@ extension AppNotificationModel on AppNotification {
         date: _dateFrom(params['eventDate']),
         startTime: params['eventStartTime'] as String?,
       ),
+      trainingGroupId: params['trainingGroupId'] as String?,
       tournament: NotificationTournamentDetails(
         id: params['tournamentId'] as String?,
         name: params['tournamentName'] as String?,

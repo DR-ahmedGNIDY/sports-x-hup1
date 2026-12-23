@@ -52,6 +52,18 @@ export function fcmText(data: PushPayload): { body: string; path: string } {
         path,
       };
     }
+    case 'ATTENDANCE_ABSENT':
+      return {
+        body: `اتسجّلت غايب عن تدريب ${data.eventName ?? ''}.`,
+        path: '/player/attendance',
+      };
+    case 'ATTENDANCE_STREAK':
+      return {
+        body: `${who} غاب 3 مرات ورا بعض عن تدريب ${data.eventName ?? ''}.`,
+        path: data.trainingGroupId
+          ? `/club/groups/${data.trainingGroupId}`
+          : '/club/groups',
+      };
     case 'SUBSCRIPTION_EXPIRING':
     case 'SUBSCRIPTION_EXPIRED':
     case 'SUBSCRIPTION_REMINDER': {

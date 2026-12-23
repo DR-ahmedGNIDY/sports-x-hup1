@@ -78,6 +78,13 @@ class NotificationTile extends ConsumerWidget {
   /// which inbox holds it depends on who is reading — a club's invitations
   /// live at a different path from a player's.
   String? _destinationFor(WidgetRef ref) {
+    if (notification.type == NotificationType.attendanceAbsent) {
+      return '/player/attendance';
+    }
+    if (notification.type == NotificationType.attendanceStreak) {
+      final id = notification.trainingGroupId;
+      return id == null ? '/club/groups' : '/club/groups/$id';
+    }
     if (notification.entityType == NotificationEntityType.tournament ||
         notification.entityType == NotificationEntityType.tournamentFixture) {
       final id = notification.tournament?.id;
@@ -140,6 +147,8 @@ class _Leading extends StatelessWidget {
       NotificationType.subscriptionReminder => Icons.card_membership_outlined,
       NotificationType.tournamentScheduled => Icons.emoji_events_outlined,
       NotificationType.tournamentResult => Icons.scoreboard_outlined,
+      NotificationType.attendanceAbsent => Icons.event_busy_outlined,
+      NotificationType.attendanceStreak => Icons.warning_amber_rounded,
     };
 
     return SizedBox(

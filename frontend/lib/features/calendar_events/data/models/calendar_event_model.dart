@@ -14,6 +14,8 @@ extension CalendarEventModel on CalendarEvent {
       location: json['location'] as String? ?? '',
       recurrence: CalendarEventRecurrence.fromWire(json['recurrence'] as String),
       recurrenceGroupId: json['recurrenceGroupId'] as String?,
+      groupId: json['groupId'] as String?,
+      groupName: json['groupName'] as String?,
       opponentName: json['opponentName'] as String?,
       rosterBirthYear: json['rosterBirthYear'] as int?,
       participants: (json['participants'] as List<dynamic>? ?? const [])

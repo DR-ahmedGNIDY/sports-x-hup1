@@ -60,6 +60,24 @@ export const CalendarEventMatchStatSchema = SchemaFactory.createForClass(
   CalendarEventMatchStat,
 );
 
+export enum AttendanceStatus {
+  PRESENT = 'PRESENT',
+  LATE = 'LATE',
+  EXCUSED = 'EXCUSED',
+  ABSENT = 'ABSENT',
+}
+
+@Schema({ _id: false, timestamps: false })
+export class AttendanceEntry {
+  @Prop({ type: Types.ObjectId, required: true, ref: 'User' })
+  playerUserId: Types.ObjectId;
+
+  @Prop({ type: String, required: true, enum: AttendanceStatus })
+  status: AttendanceStatus;
+}
+export const AttendanceEntrySchema =
+  SchemaFactory.createForClass(AttendanceEntry);
+
 // One occurrence of a club event — matches, trainings or other activities.
 // Recurring events are materialized at creation time as independent sibling
 // documents sharing `recurrenceGroupId`, not expanded from a rule at read
@@ -113,6 +131,24 @@ export class CalendarEvent {
 
   @Prop({ type: [CalendarEventMatchStatSchema], default: [] })
   matchStats: CalendarEventMatchStat[];
+
+  // Set on a training group's sessions only — see TrainingGroupsService,
+  // which creates them and is the only writer of the attendance below.
+  @Prop({ type: Types.ObjectId, ref: 'TrainingGroup' })
+  groupId?: Types.ObjectId;
+
+  @Prop({ trim: true })
+  groupName?: string;
+
+  // Who turned up. Never part of the calendar views, which players read.
+  @Prop({ type: [AttendanceEntrySchema], default: [] })
+  attendance: AttendanceEntry[];
+
+  @Prop()
+  attendanceRecordedAt?: Date;
+
+  @Prop({ type: Types.ObjectId, ref: 'User' })
+  attendanceRecordedBy?: Types.ObjectId;
 }
 
 export const CalendarEventSchema = SchemaFactory.createForClass(CalendarEvent);
@@ -124,3 +160,13 @@ CalendarEventSchema.index({ clubUserId: 1, date: 1 });
 CalendarEventSchema.index({ 'participants.playerId': 1, date: 1 });
 
 CalendarEventSchema.index({ recurrenceGroupId: 1 });
+
+// A training group's sessions, and the guarantee that generating them twice
+// adds nothing.
+CalendarEventSchema.index(
+  { groupId: 1, date: 1, startTime: 1 },
+  { unique: true, partialFilterExpression: { groupId: { $exists: true } } },
+);
+
+// A player's own attendance history.
+CalendarEventSchema.index({ 'attendance.playerUserId': 1, date: 1 });
