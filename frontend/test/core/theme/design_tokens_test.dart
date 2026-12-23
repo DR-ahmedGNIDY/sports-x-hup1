@@ -111,21 +111,20 @@ void main() {
       // FilledButton is what 31 files actually use; ElevatedButton is what
       // the theme used to style. Leaving the two unequal meant most of the
       // app's submit buttons wore Material's seeded onPrimary — dark navy on
-      // brand blue — instead of the brand pairing. The brand pairing is ink
-      // on paper: black on the light theme, white on the dark one.
+      // brand blue — instead of the brand pairing. The brand pairing is
+      // dark text on mint, in both themes.
       for (final theme in [AppTheme.dark, AppTheme.light]) {
         final filled = theme.filledButtonTheme.style!;
         final elevated = theme.elevatedButtonTheme.style!;
-        final isDark = theme.brightness == Brightness.dark;
 
         expect(
           filled.foregroundColor?.resolve({}),
-          isDark ? AppColors.black : AppColors.white,
+          AppColors.onMint,
           reason: '${theme.brightness}',
         );
         expect(
           filled.backgroundColor?.resolve({}),
-          isDark ? AppColors.white : AppColors.black,
+          AppColors.mint,
           reason: '${theme.brightness}',
         );
         expect(filled.foregroundColor, elevated.foregroundColor);
@@ -133,6 +132,65 @@ void main() {
         expect(filled.shape, elevated.shape);
       }
     });
+
+    test('mint text and fills stay legible in both themes', () {
+      double contrast(Color a, Color b) {
+        final (x, y) = (a.computeLuminance(), b.computeLuminance());
+        return x > y ? (x + 0.05) / (y + 0.05) : (y + 0.05) / (x + 0.05);
+      }
+
+      // WCAG AA for body text.
+      expect(contrast(AppColors.onMint, AppColors.mint), greaterThan(4.5));
+      for (final theme in [AppTheme.dark, AppTheme.light]) {
+        final scheme = theme.colorScheme;
+        for (final (fg, bg) in [
+          (scheme.primary, scheme.surface),
+          (scheme.onPrimary, scheme.primary),
+        ]) {
+          expect(
+            contrast(fg, bg),
+            greaterThan(4.5),
+            reason: '${theme.brightness}',
+          );
+        }
+      }
+    });
+
+    for (final theme in [AppTheme.dark, AppTheme.light]) {
+      testWidgets('chip labels are legible, ${theme.brightness}', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: theme,
+            home: Scaffold(
+              body: Row(
+                children: [
+                  for (final on in [true, false])
+                    ChoiceChip(
+                      label: Text('$on'),
+                      selected: on,
+                      onSelected: (_) {},
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+        Color? colorOf(String label) => tester
+            .widget<RichText>(
+              find.descendant(
+                of: find.text(label),
+                matching: find.byType(RichText),
+              ),
+            )
+            .text
+            .style
+            ?.color;
+        expect(colorOf('true'), AppColors.onMint);
+        expect(colorOf('false'), theme.colorScheme.onSurface);
+      });
+    }
 
     test('raises text/outlined buttons to the minimum touch target', () {
       // Material sizes these at 40 tall, below AppTouch.minTarget. The base

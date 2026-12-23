@@ -10,9 +10,11 @@ import 'profile_colors.dart';
 /// Central theme definitions. Screens must consume colors/text styles via
 /// `Theme.of(context)`, never by hardcoding hex values inline.
 ///
-/// The SXH identity is monochrome: the accent is ink — black on the light
-/// theme, white on the dark one — so the scheme is written out by hand
-/// rather than seeded, since a seed always brings a hue of its own.
+/// The SXH identity is ink, paper and mint, matching the website. The scheme
+/// is written out by hand rather than seeded, since a seed always brings
+/// hues of its own. `primary` is used across the app as text and icon colour
+/// as well as fill, so the light theme takes the dark mint, which is legible
+/// on white; buttons and selected chips use the brand mint in both themes.
 abstract final class AppTheme {
   static ThemeData get light => _build(Brightness.light);
 
@@ -70,11 +72,12 @@ abstract final class AppTheme {
     final isDark = brightness == Brightness.dark;
     final ink = isDark ? AppColors.white : AppColors.black;
     final paper = isDark ? AppColors.black : AppColors.white;
+    final accent = isDark ? AppColors.mint : AppColors.mintDark;
 
     return ColorScheme(
       brightness: brightness,
-      primary: ink,
-      onPrimary: paper,
+      primary: accent,
+      onPrimary: isDark ? AppColors.onMint : AppColors.white,
       primaryContainer: isDark ? AppColors.graphite : AppColors.mist,
       onPrimaryContainer: ink,
       secondary: isDark ? AppColors.greyLight : AppColors.grey,
@@ -101,7 +104,7 @@ abstract final class AppTheme {
       scrim: Colors.black,
       inverseSurface: isDark ? AppColors.white : AppColors.black,
       onInverseSurface: isDark ? AppColors.black : AppColors.white,
-      inversePrimary: paper,
+      inversePrimary: isDark ? AppColors.mintDark : AppColors.mint,
       surfaceTint: Colors.transparent,
     );
   }
@@ -112,11 +115,11 @@ abstract final class AppTheme {
     final border = colorScheme.outlineVariant;
 
     // Shared by [ElevatedButton] and [FilledButton] so the app's primary
-    // action looks the same whichever widget a screen reached for: solid ink
-    // with paper-colored text.
+    // action looks the same whichever widget a screen reached for: solid mint
+    // with dark text, as on the website.
     final primaryButtonStyle = ElevatedButton.styleFrom(
-      backgroundColor: colorScheme.primary,
-      foregroundColor: colorScheme.onPrimary,
+      backgroundColor: AppColors.mint,
+      foregroundColor: AppColors.onMint,
       disabledBackgroundColor: colorScheme.surfaceContainerHighest,
       elevation: 0,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
@@ -185,14 +188,15 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: colorScheme.surface,
-        selectedColor: colorScheme.primary,
-        checkmarkColor: colorScheme.onPrimary,
-        // The label must flip with the fill: a selected chip is filled with
-        // primary, and primary-coloured text on it disappeared entirely.
-        labelStyle: WidgetStateTextStyle.resolveWith(
-          (states) => TextStyle(
-            color: states.contains(WidgetState.selected)
-                ? colorScheme.onPrimary
+        selectedColor: AppColors.mint,
+        checkmarkColor: AppColors.onMint,
+        // The label must flip with the fill: mint always takes dark text.
+        // The state goes in the *colour* — a chip never resolves a stateful
+        // text style, and falls back to white text when given one.
+        labelStyle: AppTextStyles.body.copyWith(
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? AppColors.onMint
                 : colorScheme.onSurface,
           ),
         ),
@@ -202,6 +206,10 @@ abstract final class AppTheme {
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: colorScheme.primary,
         linearTrackColor: colorScheme.surfaceContainerHighest,
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: AppColors.mint,
+        foregroundColor: AppColors.onMint,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(style: primaryButtonStyle),
       // The app's actual primary button is FilledButton — most forms use it —

@@ -327,7 +327,7 @@ class _SidebarItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppRadius.sm);
     final foreground = selected && !appIsDark
-        ? AppColors.black
+        ? AppColors.onMint
         : AppColors.white.withValues(alpha: selected ? 1 : 0.82);
 
     final BoxDecoration? decoration;
@@ -340,13 +340,13 @@ class _SidebarItem extends StatelessWidget {
           begin: AlignmentDirectional.centerEnd,
           end: AlignmentDirectional.centerStart,
           colors: [
-            AppColors.white.withValues(alpha: 0.26),
-            AppColors.white.withValues(alpha: 0.06),
+            AppColors.mint.withValues(alpha: 0.38),
+            AppColors.mint.withValues(alpha: 0.08),
           ],
         ),
       );
     } else {
-      decoration = BoxDecoration(color: AppColors.white, borderRadius: radius);
+      decoration = BoxDecoration(color: AppColors.mint, borderRadius: radius);
     }
 
     return Padding(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -87,11 +88,11 @@ class SkillCategoryTabs extends StatelessWidget {
                 selected: selected,
                 onSelected: (_) => onSelected(tab.id),
                 backgroundColor: colors.surface,
-                selectedColor: Theme.of(context).colorScheme.primary,
-                checkmarkColor: Theme.of(context).colorScheme.onPrimary,
+                selectedColor: AppColors.mint,
+                checkmarkColor: AppColors.onMint,
                 labelStyle: AppTextStyles.eyebrow.copyWith(
                   color: selected
-                      ? Theme.of(context).colorScheme.onPrimary
+                      ? AppColors.onMint
                       : colors.textMuted,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),

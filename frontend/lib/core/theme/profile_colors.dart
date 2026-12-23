@@ -79,7 +79,7 @@ class ProfileColors extends ThemeExtension<ProfileColors> {
     surfaceAlt: AppColors.mist,
     text: AppColors.black,
     textMuted: AppColors.grey,
-    accent: AppColors.brandBlue,
+    accent: AppColors.mintDark,
     neonGreen: Color(0xFF16A34A),
     gold: Color(0xFFAD7F17),
     borderOnSurface: AppColors.black,

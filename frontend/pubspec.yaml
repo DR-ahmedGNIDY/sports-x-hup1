@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.3+4
+version: 1.0.4+5
 
 environment:
   # >=3.12.0 rather than ^3.12.1 — the Docker build (frontend/Dockerfile)
@@ -66,7 +66,7 @@ dev_dependencies:
 
 flutter_launcher_icons:
   # The 1024px square written by tool/generate_logo_variants.py — the X mark
-  # in white on the brand black.
+  # in mint on the brand black.
   image_path: "assets/brand/app_icon.png"
   android: true
   min_sdk_android: 21
@@ -90,10 +90,10 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/logo_white.png
-    - assets/images/logo_black.png
-    - assets/images/mark_white.png
-    - assets/images/mark_black.png
+    - assets/images/logo_mint.png
+    - assets/images/logo_mint_dark.png
+    - assets/images/mark_mint.png
+    - assets/images/mark_mint_dark.png
     - assets/images/home_banner.jpg
     - assets/images/sidebar_promo.jpg
     - assets/videos/panar1.mp4

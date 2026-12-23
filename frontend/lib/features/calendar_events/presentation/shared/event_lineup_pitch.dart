@@ -66,7 +66,7 @@ class EventLineupPitch extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.md),
         boxShadow: [
           BoxShadow(
-            color: AppColors.brandBlue.withValues(alpha: 0.12),
+            color: AppColors.mint.withValues(alpha: 0.12),
             blurRadius: 40,
             spreadRadius: -4,
           ),
@@ -277,7 +277,7 @@ class _PositionCircle extends StatelessWidget {
       height: radius * 2,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isTaken ? AppColors.pitchPrimary : AppColors.offWhite,
+        color: isTaken ? AppColors.mint : AppColors.offWhite,
         border: Border.all(
           color: isTaken ? AppColors.white : Colors.white.withValues(alpha: 0.5),
           width: isTaken ? 2.2 : 1.4,
@@ -285,7 +285,7 @@ class _PositionCircle extends StatelessWidget {
         boxShadow: isTaken
             ? [
                 BoxShadow(
-                  color: AppColors.pitchPrimary.withValues(alpha: 0.55),
+                  color: AppColors.mint.withValues(alpha: 0.55),
                   blurRadius: 16,
                   spreadRadius: 1,
                 ),
@@ -296,7 +296,7 @@ class _PositionCircle extends StatelessWidget {
       child: Text(
         code,
         style: TextStyle(
-          color: isTaken ? AppColors.white : AppColors.black,
+          color: AppColors.onMint,
           fontWeight: FontWeight.w700,
           fontSize: radius * 0.42,
           letterSpacing: 0.2,

@@ -18,7 +18,7 @@ class BasketballPositionLegend extends StatelessWidget {
       spacing: 20,
       runSpacing: 8,
       children: [
-        _LegendItem(color: AppColors.pitchPrimary, label: l10n.basketballPositionPrimaryLabel),
+        _LegendItem(color: AppColors.mint, label: l10n.basketballPositionPrimaryLabel),
         _LegendItem(color: AppColors.success, label: l10n.basketballPositionSecondaryLabel),
         _LegendItem(color: profileColors.neutralBadgeBg, label: l10n.basketballPositionOtherLabel),
       ],

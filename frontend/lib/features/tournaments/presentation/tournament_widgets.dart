@@ -309,8 +309,8 @@ TeamBadge badgeFor(
 // ----------------------------------------------------------------- header
 
 /// The accent on the always-dark header, tabs and next-match card — the
-/// app's light blue, legible on black in both themes.
-const _onDarkAccent = AppColors.brandBlueLight;
+/// brand mint, legible on black in both themes.
+const _onDarkAccent = AppColors.mint;
 
 /// The app's name for [sportId], once the sports list has loaded.
 String? sportName(WidgetRef ref, String? sportId) {
@@ -331,7 +331,7 @@ class TournamentTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Fixed colours, not the theme's primary: the band is always dark, and
-    // primary is black in the light theme.
+    // primary is the dark mint in the light theme.
     return Material(
       color: AppColors.black,
       child: TabBar(

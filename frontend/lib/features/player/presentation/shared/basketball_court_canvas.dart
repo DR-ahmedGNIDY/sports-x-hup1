@@ -45,7 +45,7 @@ class BasketballCourtCanvas extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.md),
         boxShadow: [
           BoxShadow(
-            color: AppColors.brandBlue.withValues(alpha: 0.12),
+            color: AppColors.mint.withValues(alpha: 0.12),
             blurRadius: 40,
             spreadRadius: -4,
           ),
@@ -134,10 +134,10 @@ class _PositionMarker extends StatelessWidget {
     List<BoxShadow>? glow;
 
     if (isPrimary) {
-      background = AppColors.pitchPrimary;
-      foreground = AppColors.white;
+      background = AppColors.mint;
+      foreground = AppColors.onMint;
       border = AppColors.white;
-      glow = [BoxShadow(color: AppColors.pitchPrimary.withValues(alpha: 0.55), blurRadius: 16, spreadRadius: 1)];
+      glow = [BoxShadow(color: AppColors.mint.withValues(alpha: 0.55), blurRadius: 16, spreadRadius: 1)];
     } else if (isSecondary) {
       background = AppColors.success;
       foreground = AppColors.white;
@@ -181,10 +181,10 @@ class _PositionMarker extends StatelessWidget {
                 height: radius * 0.62,
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.pitchPrimary,
+                  color: AppColors.mint,
                   border: Border.fromBorderSide(BorderSide(color: AppColors.white, width: 1.4)),
                 ),
-                child: Icon(Icons.check, size: radius * 0.4, color: AppColors.white),
+                child: Icon(Icons.check, size: radius * 0.4, color: AppColors.onMint),
               ),
             ),
         ],

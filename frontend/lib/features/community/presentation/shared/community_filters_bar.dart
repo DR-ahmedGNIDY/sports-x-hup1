@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/profile_colors.dart';
 import '../../../player/application/lookup_providers.dart';
 import '../../../player/domain/entities/lookup_option.dart';
@@ -59,11 +60,11 @@ class CommunityFiltersBar extends ConsumerWidget {
                     selected: selected,
                     onSelected: (_) => controller.updateSport(option.name),
                     backgroundColor: colors.surface,
-                    selectedColor: Theme.of(context).colorScheme.primary,
-                    checkmarkColor: Theme.of(context).colorScheme.onPrimary,
+                    selectedColor: AppColors.mint,
+                    checkmarkColor: AppColors.onMint,
                     labelStyle: TextStyle(
                       color: selected
-                          ? Theme.of(context).colorScheme.onPrimary
+                          ? AppColors.onMint
                           : colors.textMuted,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),

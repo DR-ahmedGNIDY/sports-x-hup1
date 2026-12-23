@@ -67,6 +67,7 @@ class _StatCardGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final accent = Theme.of(context).colorScheme.primary;
     // Registered players and clubs lead, because they are the numbers the
     // dashboard exists to answer; the moderation counts follow.
     final cards = <_StatCardData>[
@@ -74,14 +75,14 @@ class _StatCardGrid extends StatelessWidget {
         label: l10n.adminOverviewRegisteredPlayers,
         value: stats.players,
         icon: Icons.person_outline,
-        color: AppColors.brandBlue,
+        color: accent,
         footnote: l10n.adminOverviewPlayersWithProfile(stats.playerProfiles),
       ),
       _StatCardData(
         label: l10n.adminOverviewRegisteredClubs,
         value: stats.clubs,
         icon: Icons.shield_outlined,
-        color: AppColors.brandBlueLight,
+        color: accent,
         footnote: l10n.adminOverviewClubsWithProfile(stats.clubProfiles),
       ),
       _StatCardData(
@@ -94,7 +95,7 @@ class _StatCardGrid extends StatelessWidget {
         label: l10n.adminOverviewCoaches,
         value: stats.coaches,
         icon: Icons.sports,
-        color: AppColors.brandBlueDark,
+        color: accent,
       ),
       _StatCardData(
         label: l10n.adminOverviewTotalAccounts,
@@ -118,7 +119,7 @@ class _StatCardGrid extends StatelessWidget {
         label: l10n.adminOverviewCommunityPosts,
         value: stats.posts,
         icon: Icons.photo_library_outlined,
-        color: AppColors.brandBlue,
+        color: accent,
         footnote: l10n.adminOverviewHiddenPosts(stats.hiddenPosts),
       ),
     ];

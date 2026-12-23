@@ -22,7 +22,7 @@ class FootballPitchFrame extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF0A0E17), Color(0xFF060810)],
+            colors: [Color(0xFF0C0F0F), AppColors.black],
           ),
         ),
         child: Stack(
@@ -30,12 +30,12 @@ class FootballPitchFrame extends StatelessWidget {
             Positioned(
               top: -60,
               left: -40,
-              child: _Glow(color: AppColors.pitchPrimary.withValues(alpha: 0.18)),
+              child: _Glow(color: AppColors.mint.withValues(alpha: 0.18)),
             ),
             Positioned(
               top: -60,
               right: -40,
-              child: _Glow(color: AppColors.pitchPrimary.withValues(alpha: 0.18)),
+              child: _Glow(color: AppColors.mint.withValues(alpha: 0.18)),
             ),
             Padding(padding: padding, child: child),
           ],

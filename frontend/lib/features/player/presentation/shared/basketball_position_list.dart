@@ -76,7 +76,7 @@ class _PositionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final profileColors = context.profileColors;
     final accent = isPrimary
-        ? AppColors.pitchPrimary
+        ? AppColors.mint
         : isSecondary
         ? AppColors.success
         : null;
@@ -117,7 +117,7 @@ class _PositionRow extends StatelessWidget {
                   child: Text(
                     code,
                     style: TextStyle(
-                      color: accent != null ? AppColors.white : AppColors.black,
+                      color: isSecondary && !isPrimary ? AppColors.white : AppColors.onMint,
                       fontWeight: FontWeight.w700,
                       fontSize: 12,
                     ),
@@ -146,7 +146,7 @@ class _PositionRow extends StatelessWidget {
                   ),
                 ),
                 if (isPrimary)
-                  const Icon(Icons.check_circle, color: AppColors.pitchPrimary, size: 20)
+                  Icon(Icons.check_circle, color: profileColors.accent, size: 20)
                 else if (isSecondary)
                   const Icon(Icons.check_circle_outline, color: AppColors.success, size: 20),
               ],
