@@ -7241,6 +7241,458 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{name} غاب 3 مرات ورا بعض عن تدريب {group}.'**
   String notificationAttendanceStreak(String name, String group);
+
+  /// No description provided for @paymentsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحصيل'**
+  String get paymentsTitle;
+
+  /// No description provided for @paymentsPlayerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعات اللاعب'**
+  String get paymentsPlayerTitle;
+
+  /// No description provided for @paymentsAndReceipts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفعات والإيصالات'**
+  String get paymentsAndReceipts;
+
+  /// No description provided for @paymentsCollected.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتحصّل الشهر ده'**
+  String get paymentsCollected;
+
+  /// No description provided for @paymentsRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسه باقي'**
+  String get paymentsRemaining;
+
+  /// No description provided for @paymentsOwing.
+  ///
+  /// In ar, this message translates to:
+  /// **'عليهم فلوس ({count})'**
+  String paymentsOwing(int count);
+
+  /// No description provided for @paymentsLargestFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكبر الأول'**
+  String get paymentsLargestFirst;
+
+  /// No description provided for @paymentsNoneOwing.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حد عليه فلوس.'**
+  String get paymentsNoneOwing;
+
+  /// No description provided for @paymentsOwes.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي عليه'**
+  String get paymentsOwes;
+
+  /// No description provided for @paymentRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دفعة'**
+  String get paymentRecord;
+
+  /// No description provided for @paymentRemind.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكّره'**
+  String get paymentRemind;
+
+  /// No description provided for @paymentRemindMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً {name} 👋 بنفكّرك إن باقي عليك {amount} من اشتراكك في {club}. شكراً!'**
+  String paymentRemindMessage(String name, String amount, String club);
+
+  /// No description provided for @moneyEgp.
+  ///
+  /// In ar, this message translates to:
+  /// **'{amount} ج.م'**
+  String moneyEgp(String amount);
+
+  /// No description provided for @paymentMethodCash.
+  ///
+  /// In ar, this message translates to:
+  /// **'كاش'**
+  String get paymentMethodCash;
+
+  /// No description provided for @paymentMethodInstapay.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنستاباي'**
+  String get paymentMethodInstapay;
+
+  /// No description provided for @paymentMethodVodafone.
+  ///
+  /// In ar, this message translates to:
+  /// **'فودافون كاش'**
+  String get paymentMethodVodafone;
+
+  /// No description provided for @paymentMethodBank.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحويل بنكي'**
+  String get paymentMethodBank;
+
+  /// No description provided for @paymentsTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاشتراك'**
+  String get paymentsTotal;
+
+  /// No description provided for @paymentsPaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتدفع'**
+  String get paymentsPaid;
+
+  /// No description provided for @paymentsLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'باقي'**
+  String get paymentsLeft;
+
+  /// No description provided for @paymentsList.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفعات'**
+  String get paymentsList;
+
+  /// No description provided for @paymentsListEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش دفعات لسه.'**
+  String get paymentsListEmpty;
+
+  /// No description provided for @paymentsNoSubscription.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللاعب ده معندوش اشتراك لسه. النادي يضيفه من صفحة الاشتراكات.'**
+  String get paymentsNoSubscription;
+
+  /// No description provided for @paymentsCancelledNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفعة الملغية بتفضل ظاهرة في السجل، ومابتتحسبش في المدفوع.'**
+  String get paymentsCancelledNote;
+
+  /// No description provided for @paymentReceivedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلمها {name}'**
+  String paymentReceivedBy(String name);
+
+  /// No description provided for @paymentReceiptNo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيصال {number}'**
+  String paymentReceiptNo(int number);
+
+  /// No description provided for @paymentOpening.
+  ///
+  /// In ar, this message translates to:
+  /// **'رصيد سابق'**
+  String get paymentOpening;
+
+  /// No description provided for @paymentOpeningHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'من قبل ما سجل الدفعات يبدأ'**
+  String get paymentOpeningHint;
+
+  /// No description provided for @paymentCancelledBecause.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتلغت: {reason}'**
+  String paymentCancelledBecause(String reason);
+
+  /// No description provided for @paymentReasonDuplicate.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتسجلت مرتين بالغلط'**
+  String get paymentReasonDuplicate;
+
+  /// No description provided for @paymentReasonAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ مكتوب غلط'**
+  String get paymentReasonAmount;
+
+  /// No description provided for @paymentReasonRefunded.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفلوس رجعت للاعب'**
+  String get paymentReasonRefunded;
+
+  /// No description provided for @paymentReasonOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب تاني'**
+  String get paymentReasonOther;
+
+  /// No description provided for @paymentFormTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل دفعة'**
+  String get paymentFormTitle;
+
+  /// No description provided for @paymentFormOwes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name}، باقي عليه {amount}'**
+  String paymentFormOwes(String name, String amount);
+
+  /// No description provided for @paymentAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ (ج.م)'**
+  String get paymentAmount;
+
+  /// No description provided for @paymentAllLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الباقي'**
+  String get paymentAllLeft;
+
+  /// No description provided for @paymentHalfLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الباقي'**
+  String get paymentHalfLeft;
+
+  /// No description provided for @paymentHintEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب المبلغ'**
+  String get paymentHintEmpty;
+
+  /// No description provided for @paymentHintTooMuch.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبلغ أكبر من الباقي عليه ({amount})'**
+  String paymentHintTooMuch(String amount);
+
+  /// No description provided for @paymentHintSettles.
+  ///
+  /// In ar, this message translates to:
+  /// **'كده الاشتراك اتدفع بالكامل'**
+  String get paymentHintSettles;
+
+  /// No description provided for @paymentHintLeaves.
+  ///
+  /// In ar, this message translates to:
+  /// **'هيفضل عليه {amount}'**
+  String paymentHintLeaves(String amount);
+
+  /// No description provided for @paymentMethodLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة الدفع'**
+  String get paymentMethodLabel;
+
+  /// No description provided for @paymentDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الدفع'**
+  String get paymentDate;
+
+  /// No description provided for @paymentDateToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'{date} (النهارده)'**
+  String paymentDateToday(String date);
+
+  /// No description provided for @paymentNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختياري)'**
+  String get paymentNote;
+
+  /// No description provided for @paymentNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا: رقم التحويل'**
+  String get paymentNoteHint;
+
+  /// No description provided for @paymentRecordingAs.
+  ///
+  /// In ar, this message translates to:
+  /// **'هتتسجل باسمك: {name}'**
+  String paymentRecordingAs(String name);
+
+  /// No description provided for @paymentSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ واعمل الإيصال'**
+  String get paymentSave;
+
+  /// No description provided for @paymentCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الدفعة'**
+  String get paymentCancel;
+
+  /// No description provided for @paymentCancelReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الإلغاء'**
+  String get paymentCancelReason;
+
+  /// No description provided for @paymentAfterCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد الإلغاء'**
+  String get paymentAfterCancel;
+
+  /// No description provided for @paymentCancelNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفعة مش هتتمسح. هتفضل في السجل عليها السبب، وإيصال {number} هيتكتب عليه \"ملغي\".'**
+  String paymentCancelNote(int number);
+
+  /// No description provided for @paymentBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get paymentBack;
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيصال دفع'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم'**
+  String get receiptNumber;
+
+  /// No description provided for @receiptReceived.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلمنا مبلغ'**
+  String get receiptReceived;
+
+  /// No description provided for @receiptFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من اللاعب'**
+  String get receiptFrom;
+
+  /// No description provided for @receiptFor.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقابل'**
+  String get receiptFor;
+
+  /// No description provided for @receiptForPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتراك ({plan})'**
+  String receiptForPlan(String plan);
+
+  /// No description provided for @receiptPeriod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة'**
+  String get receiptPeriod;
+
+  /// No description provided for @receiptDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get receiptDate;
+
+  /// No description provided for @receiptReceiver.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلمها'**
+  String get receiptReceiver;
+
+  /// No description provided for @receiptTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الاشتراك'**
+  String get receiptTotal;
+
+  /// No description provided for @receiptPaidSoFar.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتدفع لحد دلوقتي'**
+  String get receiptPaidSoFar;
+
+  /// No description provided for @receiptCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغي'**
+  String get receiptCancelled;
+
+  /// No description provided for @receiptWhatsApp.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعته على واتساب'**
+  String get receiptWhatsApp;
+
+  /// No description provided for @receiptPdfDownload.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزّله PDF'**
+  String get receiptPdfDownload;
+
+  /// No description provided for @receiptPdfShare.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعته أو احفظه PDF'**
+  String get receiptPdfShare;
+
+  /// No description provided for @receiptPdfFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماقدرناش نجهّز الـ PDF. جرّب تاني.'**
+  String get receiptPdfFailed;
+
+  /// No description provided for @receiptWhatsAppMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً {name} 👋 استلمنا منك {amount} ({method}) يوم {date}. إيصال رقم {number}، والباقي على اشتراكك {left}. شكراً، {club}'**
+  String receiptWhatsAppMessage(
+    String name,
+    String amount,
+    String method,
+    String date,
+    int number,
+    String left,
+    String club,
+  );
+
+  /// No description provided for @paymentsMine.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعاتي'**
+  String get paymentsMine;
+
+  /// No description provided for @paymentsMinePaid.
+  ///
+  /// In ar, this message translates to:
+  /// **'دفعت {paid} من {total}'**
+  String paymentsMinePaid(String paid, String total);
+
+  /// No description provided for @coachPermRecordPayments.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدفعات'**
+  String get coachPermRecordPayments;
 }
 
 class _AppLocalizationsDelegate

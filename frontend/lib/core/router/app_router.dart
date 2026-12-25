@@ -33,6 +33,7 @@ import '../../features/dashboard/presentation/dashboard_page.dart';
 import '../../features/invitations/presentation/club_invitations_page.dart';
 import '../../features/invitations/presentation/player_invitations_page.dart';
 import '../../features/notifications/presentation/notifications_page.dart';
+import '../../features/subscriptions/presentation/payments_pages.dart';
 import '../../features/subscriptions/presentation/subscriptions_pages.dart';
 import '../../features/training_groups/presentation/attendance_pages.dart';
 import '../../features/training_groups/presentation/training_group_form_page.dart';
@@ -122,6 +123,7 @@ bool _isClubRoute(String path) =>
     path.startsWith('/club/players') ||
     path.startsWith('/club/invitations') ||
     path.startsWith('/club/groups') ||
+    path.startsWith('/club/payments') ||
     path.startsWith('/club/tournaments');
 
 // Managing a club's coaching staff is the club account's alone.
@@ -424,6 +426,26 @@ StatefulShellBranch _branchFor(AppBranch branch) {
             state: state,
             child: ClubPlayerSubscriptionsPage(
               playerUserId: state.pathParameters['playerUserId']!,
+            ),
+          ),
+        ),
+      ],
+      AppBranch.clubPayments => [
+        GoRoute(
+          path: '/club/payments',
+          pageBuilder: (context, state) => fadePage(
+            state: state,
+            child: const ClubContextGate(child: ClubPaymentsPage()),
+          ),
+        ),
+        GoRoute(
+          path: '/club/payments/:playerUserId',
+          pageBuilder: (context, state) => slidePage(
+            state: state,
+            child: ClubContextGate(
+              child: PlayerPaymentsPage(
+                playerUserId: state.pathParameters['playerUserId']!,
+              ),
             ),
           ),
         ),

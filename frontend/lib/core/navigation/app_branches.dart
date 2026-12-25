@@ -89,6 +89,13 @@ enum AppBranch {
     icon: Icons.card_membership_outlined,
     selectedIcon: Icons.card_membership,
   ),
+  // What came in, who still owes, and receipts (the club, and coaches it
+  // lets record payments).
+  clubPayments(
+    rootPath: '/club/payments',
+    icon: Icons.payments_outlined,
+    selectedIcon: Icons.payments,
+  ),
   // A club's coaching staff and their permissions (club account only).
   clubCoaches(
     rootPath: '/club/coaches',
@@ -202,6 +209,7 @@ enum AppBranch {
     clubInvitations => l10n.invitationsTitle,
     clubCoaches => l10n.clubCoachesTitle,
     clubSubscriptions => l10n.subscriptionsTitle,
+    clubPayments => l10n.paymentsTitle,
     coachProfile => l10n.coachMyCvNav,
     coachClubs => l10n.coachMyClubsTitle,
     search => l10n.mobileSearchNavLabel,
@@ -325,6 +333,7 @@ final Map<String, AppRouteMeta> _routeMeta = {
   '/club/subscriptions': AppRouteMeta(
     title: (l10n) => l10n.subscriptionsTitle,
   ),
+  '/club/payments': AppRouteMeta(title: (l10n) => l10n.paymentsTitle),
   '/player/subscription': AppRouteMeta(
     title: (l10n) => l10n.mySubscriptionTitle,
   ),
@@ -430,6 +439,12 @@ AppRouteMeta? routeMetaFor(String path) {
       parentPath: AppBranch.playerTournaments.rootPath,
     );
   }
+  if (path.startsWith('/club/payments/')) {
+    return AppRouteMeta(
+      title: (l10n) => l10n.paymentsPlayerTitle,
+      parentPath: AppBranch.clubPayments.rootPath,
+    );
+  }
   if (path.startsWith('/club/subscriptions/')) {
     return AppRouteMeta(
       title: (l10n) => l10n.subscriptionsTitle,
@@ -520,6 +535,7 @@ List<AppBranch> overflowBranchesFor(UserRole? role) {
       AppBranch.search,
       AppBranch.clubTournaments,
       AppBranch.clubSubscriptions,
+      AppBranch.clubPayments,
       AppBranch.clubCoaches,
       AppBranch.clubInvitations,
       AppBranch.savedPlayers,
@@ -540,6 +556,7 @@ List<AppBranch> overflowBranchesFor(UserRole? role) {
     ],
     UserRole.coach => const [
       AppBranch.clubGroups,
+      AppBranch.clubPayments,
       AppBranch.clubPlayers,
       AppBranch.clubTournaments,
       AppBranch.clubInvitations,

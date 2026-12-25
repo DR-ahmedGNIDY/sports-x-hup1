@@ -195,7 +195,11 @@ export class PlayerSubscriptionsService {
       startDate: dto.startDate ?? subscription.startDate,
       endDate: dto.endDate ?? subscription.endDate,
       amountMinor: dto.amountMinor ?? subscription.amountMinor,
-      paidMinor: dto.paidMinor ?? subscription.paidMinor,
+      // Once payments are recorded one by one, only they move the total. An
+      // app from before that still sends the field with every edit.
+      paidMinor: subscription.payments?.length
+        ? subscription.paidMinor
+        : (dto.paidMinor ?? subscription.paidMinor),
     };
     this.assertValid(
       next.startDate,
@@ -239,7 +243,16 @@ export class PlayerSubscriptionsService {
 
   async remove(clubId: string, id: string): Promise<void> {
     const subscription = await this.requireOwned(clubId, id);
-    await this.subscriptionModel.deleteOne({ _id: subscription._id });
+    // In the filter too, so a payment arriving meanwhile is never lost.
+    const deleted = await this.subscriptionModel.deleteOne({
+      _id: subscription._id,
+      payments: { $not: { $elemMatch: { cancelledAt: { $exists: false } } } },
+    });
+    if (deleted.deletedCount === 0) {
+      throw new BadRequestException(
+        'Cancel the payments of this subscription before deleting it.',
+      );
+    }
   }
 
   /**
@@ -288,12 +301,15 @@ export class PlayerSubscriptionsService {
       .findOne({ playerUserId: oid(playerUserId) })
       .sort({ endDate: -1 });
     if (!latest) return { status: SubscriptionStatus.NONE, current: null };
-    const club = await this.clubs.getOrCreateForUser(
-      latest.clubUserId.toString(),
-    );
+    const [club, profile] = await Promise.all([
+      this.clubs.getOrCreateForUser(latest.clubUserId.toString()),
+      this.players.getOrCreateForUser(playerUserId),
+    ]);
     return {
+      playerName: playerName(profile),
       status: statusFor(latest.endDate, todayInAcademy()),
       clubName: club.name,
+      clubLogoUrl: club.logo?.secureUrl,
       current: latest,
     };
   }
@@ -425,7 +441,7 @@ export class PlayerSubscriptionsService {
    * player has. A local number ("010…") is completed with the dial code the
    * club registered the player under, or Egypt's.
    */
-  private async whatsAppPhoneFor(
+  async whatsAppPhoneFor(
     clubId: string,
     playerUserId: string,
   ): Promise<string | null> {

@@ -24,12 +24,12 @@ Future<void> showSubscriptionForm(
 );
 
 /// Pounds as typed ("1500" or "1500.5") to piastres.
-int? _minorFrom(String text) {
+int? minorFrom(String text) {
   final value = double.tryParse(text.trim().replaceAll(',', '.'));
   return value == null ? null : (value * 100).round();
 }
 
-String _majorFrom(int minor) =>
+String majorFrom(int minor) =>
     minor % 100 == 0 ? '${minor ~/ 100}' : (minor / 100).toStringAsFixed(2);
 
 DateTime _parse(String iso) => DateTime.parse(iso);
@@ -52,6 +52,15 @@ class _SubscriptionFormState extends ConsumerState<_SubscriptionForm> {
   late final TextEditingController _amount;
   late final TextEditingController _paid;
   late final TextEditingController _notes;
+  /// Payments are recorded on their own page. What was typed here before
+  /// that existed can still be corrected, until the first payment.
+  bool get _editsOpening {
+    final existing = widget.existing;
+    return existing != null &&
+        existing.payments.isEmpty &&
+        existing.paidMinor > 0;
+  }
+
   bool _saving = false;
   String? _error;
 
@@ -66,10 +75,10 @@ class _SubscriptionFormState extends ConsumerState<_SubscriptionForm> {
         : _parse(existing.startDate);
     _end = existing == null ? _endFor(_plan, _start) : _parse(existing.endDate);
     _amount = TextEditingController(
-      text: existing == null ? '' : _majorFrom(existing.amountMinor),
+      text: existing == null ? '' : majorFrom(existing.amountMinor),
     );
     _paid = TextEditingController(
-      text: existing == null ? '' : _majorFrom(existing.paidMinor),
+      text: existing == null ? '' : majorFrom(existing.paidMinor),
     );
     _notes = TextEditingController(text: existing?.notes ?? '');
   }
@@ -115,8 +124,10 @@ class _SubscriptionFormState extends ConsumerState<_SubscriptionForm> {
       setState(() => _error = l10n.subscriptionInvalidDates);
       return;
     }
-    final amount = _minorFrom(_amount.text) ?? 0;
-    final paid = _minorFrom(_paid.text) ?? 0;
+    final amount = minorFrom(_amount.text) ?? 0;
+    final paid = _editsOpening
+        ? minorFrom(_paid.text) ?? 0
+        : widget.existing?.paidMinor ?? 0;
     if (paid > amount) {
       setState(() => _error = l10n.subscriptionInvalidPaid);
       return;
@@ -131,7 +142,7 @@ class _SubscriptionFormState extends ConsumerState<_SubscriptionForm> {
       'startDate': isoDateOf(_start),
       'endDate': isoDateOf(_end),
       'amountMinor': amount,
-      'paidMinor': paid,
+      if (_editsOpening) 'paidMinor': paid,
       'notes': _notes.text.trim(),
     };
     try {
@@ -233,19 +244,21 @@ class _SubscriptionFormState extends ConsumerState<_SubscriptionForm> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextFormField(
-                      controller: _paid,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      inputFormatters: money,
-                      decoration: InputDecoration(
-                        labelText: l10n.subscriptionPaidAmount,
+                  if (_editsOpening) ...[
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextFormField(
+                        controller: _paid,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        inputFormatters: money,
+                        decoration: InputDecoration(
+                          labelText: l10n.subscriptionPaidAmount,
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                 ],
               ),
               const SizedBox(height: 16),

@@ -4,6 +4,8 @@
 /// reformatted for display.
 library;
 
+import 'payment.dart';
+
 enum SubscriptionPlan {
   monthly('MONTHLY'),
   quarterly('QUARTERLY'),
@@ -42,6 +44,8 @@ class PlayerSubscription {
     required this.endDate,
     required this.amountMinor,
     required this.paidMinor,
+    this.openingMinor = 0,
+    this.payments = const [],
     this.notes,
   });
 
@@ -52,7 +56,16 @@ class PlayerSubscription {
   final String endDate;
   final int amountMinor;
   final int paidMinor;
+
+  /// Paid before payments were recorded one by one.
+  final int openingMinor;
+
+  /// Newest first, the cancelled ones included.
+  final List<SubscriptionPayment> payments;
   final String? notes;
+
+  int get remainingMinor =>
+      paidMinor >= amountMinor ? 0 : amountMinor - paidMinor;
 
   bool get fullyPaid => paidMinor >= amountMinor;
 
@@ -65,6 +78,11 @@ class PlayerSubscription {
         endDate: json['endDate'] as String,
         amountMinor: (json['amountMinor'] as num?)?.toInt() ?? 0,
         paidMinor: (json['paidMinor'] as num?)?.toInt() ?? 0,
+        openingMinor: (json['openingMinor'] as num?)?.toInt() ?? 0,
+        payments: [
+          for (final row in json['payments'] as List<dynamic>? ?? const [])
+            SubscriptionPayment.fromJson(row as Map<String, dynamic>),
+        ],
         notes: json['notes'] as String?,
       );
 
@@ -72,7 +90,7 @@ class PlayerSubscription {
       json is Map<String, dynamic> ? fromJson(json) : null;
 }
 
-String _joinName(String? first, String? last) => [first, last]
+String joinName(String? first, String? last) => [first, last]
     .whereType<String>()
     .where((part) => part.trim().isNotEmpty)
     .join(' ');
@@ -95,7 +113,7 @@ class RosterSubscription {
   final SubscriptionStatus status;
   final PlayerSubscription? current;
 
-  String get name => _joinName(firstName, lastName);
+  String get name => joinName(firstName, lastName);
 
   static RosterSubscription fromJson(Map<String, dynamic> json) =>
       RosterSubscription(
@@ -160,7 +178,7 @@ class PlayerSubscriptionDetail {
 
   PlayerSubscription? get current => history.isEmpty ? null : history.first;
 
-  String get name => _joinName(firstName, lastName);
+  String get name => joinName(firstName, lastName);
 
   static PlayerSubscriptionDetail fromJson(Map<String, dynamic> json) =>
       PlayerSubscriptionDetail(
@@ -179,15 +197,25 @@ class PlayerSubscriptionDetail {
 
 /// The player's own view.
 class MySubscription {
-  const MySubscription({required this.status, this.clubName, this.current});
+  const MySubscription({
+    required this.status,
+    this.clubName,
+    this.clubLogoUrl,
+    this.playerName,
+    this.current,
+  });
 
   final SubscriptionStatus status;
   final String? clubName;
+  final String? clubLogoUrl;
+  final String? playerName;
   final PlayerSubscription? current;
 
   static MySubscription fromJson(Map<String, dynamic> json) => MySubscription(
     status: SubscriptionStatus.fromWire(json['status'] as String?),
     clubName: json['clubName'] as String?,
+    clubLogoUrl: json['clubLogoUrl'] as String?,
+    playerName: json['playerName'] as String?,
     current: PlayerSubscription.fromJsonOrNull(json['current']),
   );
 }

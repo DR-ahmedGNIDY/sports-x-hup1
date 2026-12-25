@@ -12,6 +12,7 @@ import '../../invitations/application/invitations_controller.dart';
 import '../../invitations/application/memberships_providers.dart';
 import '../../player/domain/entities/contact_details.dart';
 import '../../player/domain/entities/player_enums.dart';
+import '../../subscriptions/application/subscriptions_controllers.dart';
 import '../data/coach_repository.dart';
 import '../domain/coach_models.dart';
 
@@ -190,7 +191,9 @@ class ActiveClubController extends AsyncNotifier<CoachClubMembership?> {
       ..invalidate(rosterPoolProvider)
       ..invalidate(invitationsListProvider)
       ..invalidate(invitationsSummaryProvider)
-      ..invalidate(clubMembersProvider);
+      ..invalidate(clubMembersProvider)
+      ..invalidate(clubPaymentsProvider)
+      ..invalidate(playerPaymentsProvider);
   }
 }
 

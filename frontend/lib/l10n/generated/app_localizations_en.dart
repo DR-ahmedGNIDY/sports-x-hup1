@@ -3954,4 +3954,266 @@ class AppLocalizationsEn extends AppLocalizations {
   String notificationAttendanceStreak(String name, String group) {
     return '$name missed 3 $group trainings in a row.';
   }
+
+  @override
+  String get paymentsTitle => 'Payments';
+
+  @override
+  String get paymentsPlayerTitle => 'Player payments';
+
+  @override
+  String get paymentsAndReceipts => 'Payments and receipts';
+
+  @override
+  String get paymentsCollected => 'Collected this month';
+
+  @override
+  String get paymentsRemaining => 'Still owed';
+
+  @override
+  String paymentsOwing(int count) {
+    return 'Still owe ($count)';
+  }
+
+  @override
+  String get paymentsLargestFirst => 'Largest first';
+
+  @override
+  String get paymentsNoneOwing => 'Nobody owes anything.';
+
+  @override
+  String get paymentsOwes => 'Owes';
+
+  @override
+  String get paymentRecord => 'Record payment';
+
+  @override
+  String get paymentRemind => 'Remind';
+
+  @override
+  String paymentRemindMessage(String name, String amount, String club) {
+    return 'Hi $name 👋 a reminder that $amount of your $club subscription is still due. Thank you!';
+  }
+
+  @override
+  String moneyEgp(String amount) {
+    return 'EGP $amount';
+  }
+
+  @override
+  String get paymentMethodCash => 'Cash';
+
+  @override
+  String get paymentMethodInstapay => 'InstaPay';
+
+  @override
+  String get paymentMethodVodafone => 'Vodafone Cash';
+
+  @override
+  String get paymentMethodBank => 'Bank transfer';
+
+  @override
+  String get paymentsTotal => 'Subscription';
+
+  @override
+  String get paymentsPaid => 'Paid';
+
+  @override
+  String get paymentsLeft => 'Left';
+
+  @override
+  String get paymentsList => 'Payments';
+
+  @override
+  String get paymentsListEmpty => 'No payments yet.';
+
+  @override
+  String get paymentsNoSubscription =>
+      'This player has no subscription yet. The club adds one on the Subscriptions page.';
+
+  @override
+  String get paymentsCancelledNote =>
+      'A cancelled payment stays on the record and does not count as paid.';
+
+  @override
+  String paymentReceivedBy(String name) {
+    return 'Received by $name';
+  }
+
+  @override
+  String paymentReceiptNo(int number) {
+    return 'Receipt $number';
+  }
+
+  @override
+  String get paymentOpening => 'Earlier balance';
+
+  @override
+  String get paymentOpeningHint => 'From before payments were recorded';
+
+  @override
+  String paymentCancelledBecause(String reason) {
+    return 'Cancelled: $reason';
+  }
+
+  @override
+  String get paymentReasonDuplicate => 'Recorded twice by mistake';
+
+  @override
+  String get paymentReasonAmount => 'Wrong amount';
+
+  @override
+  String get paymentReasonRefunded => 'Money was returned';
+
+  @override
+  String get paymentReasonOther => 'Another reason';
+
+  @override
+  String get paymentFormTitle => 'Record a payment';
+
+  @override
+  String paymentFormOwes(String name, String amount) {
+    return '$name owes $amount';
+  }
+
+  @override
+  String get paymentAmount => 'Amount (EGP)';
+
+  @override
+  String get paymentAllLeft => 'All of it';
+
+  @override
+  String get paymentHalfLeft => 'Half of it';
+
+  @override
+  String get paymentHintEmpty => 'Enter the amount';
+
+  @override
+  String paymentHintTooMuch(String amount) {
+    return 'More than what is owed ($amount)';
+  }
+
+  @override
+  String get paymentHintSettles => 'This settles the subscription';
+
+  @override
+  String paymentHintLeaves(String amount) {
+    return '$amount will still be owed';
+  }
+
+  @override
+  String get paymentMethodLabel => 'Payment method';
+
+  @override
+  String get paymentDate => 'Payment date';
+
+  @override
+  String paymentDateToday(String date) {
+    return '$date (today)';
+  }
+
+  @override
+  String get paymentNote => 'Note (optional)';
+
+  @override
+  String get paymentNoteHint => 'e.g. the transfer number';
+
+  @override
+  String paymentRecordingAs(String name) {
+    return 'Recorded in your name: $name';
+  }
+
+  @override
+  String get paymentSave => 'Save and make the receipt';
+
+  @override
+  String get paymentCancel => 'Cancel payment';
+
+  @override
+  String get paymentCancelReason => 'Reason';
+
+  @override
+  String get paymentAfterCancel => 'After cancelling';
+
+  @override
+  String paymentCancelNote(int number) {
+    return 'The payment is not deleted. It stays on the record with the reason, and receipt $number is marked \"cancelled\".';
+  }
+
+  @override
+  String get paymentBack => 'Back';
+
+  @override
+  String get receiptTitle => 'Payment receipt';
+
+  @override
+  String get receiptNumber => 'No.';
+
+  @override
+  String get receiptReceived => 'We received';
+
+  @override
+  String get receiptFrom => 'From player';
+
+  @override
+  String get receiptFor => 'For';
+
+  @override
+  String receiptForPlan(String plan) {
+    return 'Subscription ($plan)';
+  }
+
+  @override
+  String get receiptPeriod => 'Period';
+
+  @override
+  String get receiptDate => 'Date';
+
+  @override
+  String get receiptReceiver => 'Received by';
+
+  @override
+  String get receiptTotal => 'Subscription total';
+
+  @override
+  String get receiptPaidSoFar => 'Paid so far';
+
+  @override
+  String get receiptCancelled => 'CANCELLED';
+
+  @override
+  String get receiptWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get receiptPdfDownload => 'Download PDF';
+
+  @override
+  String get receiptPdfShare => 'Share or save as PDF';
+
+  @override
+  String get receiptPdfFailed => 'Could not make the PDF. Please try again.';
+
+  @override
+  String receiptWhatsAppMessage(
+    String name,
+    String amount,
+    String method,
+    String date,
+    int number,
+    String left,
+    String club,
+  ) {
+    return 'Hi $name 👋 we received $amount ($method) on $date. Receipt $number; left on your subscription: $left. Thank you, $club';
+  }
+
+  @override
+  String get paymentsMine => 'My payments';
+
+  @override
+  String paymentsMinePaid(String paid, String total) {
+    return 'You paid $paid of $total';
+  }
+
+  @override
+  String get coachPermRecordPayments => 'Record payments';
 }

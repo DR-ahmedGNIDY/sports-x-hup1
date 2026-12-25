@@ -24,6 +24,7 @@ import {
   UpdateSubscriptionDto,
 } from './dto/upsert-subscription.dto';
 import {
+  toOwnSubscriptionViewOrNull,
   toSubscriptionView,
   toSubscriptionViewOrNull,
 } from './player-subscriptions.mapper';
@@ -116,6 +117,6 @@ export class MySubscriptionController {
   @Get()
   async mine(@CurrentUser() user: JwtPayload) {
     const mine = await this.subscriptions.mine(user.sub);
-    return { ...mine, current: toSubscriptionViewOrNull(mine.current) };
+    return { ...mine, current: toOwnSubscriptionViewOrNull(mine.current) };
   }
 }

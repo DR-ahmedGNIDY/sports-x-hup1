@@ -24,6 +24,8 @@ export enum CoachPermission {
    * A group's own coaches take its attendance without this.
    */
   MANAGE_GROUPS = 'MANAGE_GROUPS',
+  /** See who owes on their subscription and record what they pay. */
+  RECORD_PAYMENTS = 'RECORD_PAYMENTS',
 }
 
 export const ALL_COACH_PERMISSIONS = Object.values(CoachPermission);

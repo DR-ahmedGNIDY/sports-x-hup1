@@ -6,7 +6,10 @@ import '../../../core/errors/app_exception.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/subscriptions_controllers.dart';
 import '../data/subscriptions_repository.dart';
+import '../domain/payment.dart';
 import '../domain/subscription.dart';
+import 'payment_receipt.dart';
+import 'payment_widgets.dart';
 import 'subscription_form.dart';
 import 'subscription_widgets.dart';
 
@@ -286,6 +289,14 @@ class ClubPlayerSubscriptionsPage extends ConsumerWidget {
                   ),
                 ],
               ),
+              if (current != null) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => context.go('/club/payments/$playerUserId'),
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  label: Text(l10n.paymentsAndReceipts),
+                ),
+              ],
               const SizedBox(height: 24),
               Text(l10n.subscriptionHistory, style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
@@ -438,10 +449,49 @@ class MySubscriptionPage extends ConsumerWidget {
                           displayDate(current.endDate),
                         ),
                       ),
+                      const SizedBox(height: 12),
+                      PaidProgress(subscription: current),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.paymentsMinePaid(
+                          paymentMoney(l10n, current.paidMinor),
+                          paymentMoney(l10n, current.amountMinor),
+                        ),
+                      ),
                     ],
                   ),
                 ),
               ),
+              if (current.paidMinor > 0 || current.payments.isNotEmpty)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          l10n.paymentsMine,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        PaymentRows(
+                          subscription: current,
+                          onReceipt: (payment) => showReceipt(
+                            context,
+                            ReceiptData(
+                              club: ReceiptClub(
+                                name: data.clubName ?? '',
+                                logoUrl: data.clubLogoUrl,
+                              ),
+                              playerName: data.playerName ?? '',
+                              subscription: current,
+                              payment: payment,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
             ],
           ),
         );

@@ -369,6 +369,21 @@ void main() {
     expect(find.text(_en.logoutTooltip), findsOneWidget);
   });
 
+  testWidgets('signing out can be reached on a small phone', (tester) async {
+    await _pumpShell(tester, at: '/dashboard');
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(_en.moreNavLabel));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text(_en.logoutTooltip));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.logoutTooltip).hitTestable(), findsOneWidget);
+  });
+
   testWidgets('choosing from the account sheet navigates there', (
     tester,
   ) async {

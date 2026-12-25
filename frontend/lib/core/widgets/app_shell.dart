@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/application/session_controller.dart';
 import '../../features/auth/domain/entities/user_role.dart';
 import '../../features/coach/application/coach_providers.dart';
+import '../../features/coach/domain/coach_models.dart' show CoachPermission;
 import '../../features/coach/presentation/club_context_gate.dart';
 import '../../features/club/application/club_profile_controller.dart';
 import '../../features/player/application/player_profile_controller.dart';
@@ -136,6 +137,7 @@ List<AppBranch> _sidebarBranchesFor(UserRole? role) => switch (role) {
     AppBranch.clubGroups,
     AppBranch.clubTournaments,
     AppBranch.clubSubscriptions,
+    AppBranch.clubPayments,
     AppBranch.clubCoaches,
     AppBranch.calendar,
     AppBranch.search,
@@ -164,6 +166,7 @@ List<AppBranch> _sidebarBranchesFor(UserRole? role) => switch (role) {
     AppBranch.calendar,
     AppBranch.clubPlayers,
     AppBranch.clubGroups,
+    AppBranch.clubPayments,
     AppBranch.clubTournaments,
     AppBranch.clubInvitations,
     AppBranch.clubProfile,
@@ -187,6 +190,18 @@ List<AppBranch> _sidebarBranchesFor(UserRole? role) => switch (role) {
     AppBranch.settings,
   ],
 };
+
+/// Drops what this account may not open: a coach sees the payments entry
+/// only at a club that lets them record payments.
+List<AppBranch> _allowed(WidgetRef ref, List<AppBranch> branches) {
+  final payments = ref.watch(
+    clubPermissionProvider(CoachPermission.recordPayments),
+  );
+  return [
+    for (final branch in branches)
+      if (branch != AppBranch.clubPayments || payments) branch,
+  ];
+}
 
 /// The desktop sidebar. Black in both themes — it is the brand's anchor on
 /// the page — so it renders under the dark theme whatever the app is in.
@@ -262,7 +277,10 @@ class _Sidebar extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   children: [
-                    for (final branch in _sidebarBranchesFor(role))
+                    for (final branch in _allowed(
+                      ref,
+                      _sidebarBranchesFor(role),
+                    ))
                       _SidebarItem(
                         icon: navigationShell.currentIndex == branch.index
                             ? branch.selectedIcon
@@ -696,7 +714,7 @@ class _MobileShellState extends ConsumerState<_MobileShell> {
     final l10n = AppLocalizations.of(context)!;
     final role = ref.watch(sessionControllerProvider).user?.role;
     final tabs = tabBranchesFor(role);
-    final overflow = overflowBranchesFor(role);
+    final overflow = _allowed(ref, overflowBranchesFor(role));
 
     final path = GoRouterState.of(context).uri.path;
     final meta = routeMetaFor(path);
@@ -1102,40 +1120,44 @@ class _AccountSheet extends StatelessWidget {
     final theme = Theme.of(context);
     return SafeArea(
       top: false,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(
-              AppSpacing.xl,
-              0,
-              AppSpacing.xl,
-              AppSpacing.lg,
+      // Scrolls: a club's list is taller than a small phone, and signing out
+      // is the last row.
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.xl,
+                0,
+                AppSpacing.xl,
+                AppSpacing.lg,
+              ),
+              child: Row(children: [_UserIdentity(radius: 22)]),
             ),
-            child: Row(children: [_UserIdentity(radius: 22)]),
-          ),
-          const Divider(height: 1),
-          for (final branch in branches)
+            const Divider(height: 1),
+            for (final branch in branches)
+              ListTile(
+                leading: Icon(branch.icon),
+                title: Text(branch.label(l10n)),
+                onTap: () => onSelect(branch),
+              ),
+            const _ThemeAndLanguageRow(),
+            const _InstallAppRow(),
+            const Divider(height: 1),
             ListTile(
-              leading: Icon(branch.icon),
-              title: Text(branch.label(l10n)),
-              onTap: () => onSelect(branch),
+              leading: Icon(
+                Icons.logout_outlined,
+                color: theme.colorScheme.error,
+              ),
+              title: Text(
+                l10n.logoutTooltip,
+                style: TextStyle(color: theme.colorScheme.error),
+              ),
+              onTap: onLogout,
             ),
-          const _ThemeAndLanguageRow(),
-          const _InstallAppRow(),
-          const Divider(height: 1),
-          ListTile(
-            leading: Icon(
-              Icons.logout_outlined,
-              color: theme.colorScheme.error,
-            ),
-            title: Text(
-              l10n.logoutTooltip,
-              style: TextStyle(color: theme.colorScheme.error),
-            ),
-            onTap: onLogout,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

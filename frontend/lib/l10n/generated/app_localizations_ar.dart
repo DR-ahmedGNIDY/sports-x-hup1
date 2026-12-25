@@ -3914,4 +3914,266 @@ class AppLocalizationsAr extends AppLocalizations {
   String notificationAttendanceStreak(String name, String group) {
     return '$name غاب 3 مرات ورا بعض عن تدريب $group.';
   }
+
+  @override
+  String get paymentsTitle => 'التحصيل';
+
+  @override
+  String get paymentsPlayerTitle => 'دفعات اللاعب';
+
+  @override
+  String get paymentsAndReceipts => 'الدفعات والإيصالات';
+
+  @override
+  String get paymentsCollected => 'اتحصّل الشهر ده';
+
+  @override
+  String get paymentsRemaining => 'لسه باقي';
+
+  @override
+  String paymentsOwing(int count) {
+    return 'عليهم فلوس ($count)';
+  }
+
+  @override
+  String get paymentsLargestFirst => 'الأكبر الأول';
+
+  @override
+  String get paymentsNoneOwing => 'مفيش حد عليه فلوس.';
+
+  @override
+  String get paymentsOwes => 'باقي عليه';
+
+  @override
+  String get paymentRecord => 'سجّل دفعة';
+
+  @override
+  String get paymentRemind => 'فكّره';
+
+  @override
+  String paymentRemindMessage(String name, String amount, String club) {
+    return 'أهلاً $name 👋 بنفكّرك إن باقي عليك $amount من اشتراكك في $club. شكراً!';
+  }
+
+  @override
+  String moneyEgp(String amount) {
+    return '$amount ج.م';
+  }
+
+  @override
+  String get paymentMethodCash => 'كاش';
+
+  @override
+  String get paymentMethodInstapay => 'إنستاباي';
+
+  @override
+  String get paymentMethodVodafone => 'فودافون كاش';
+
+  @override
+  String get paymentMethodBank => 'تحويل بنكي';
+
+  @override
+  String get paymentsTotal => 'الاشتراك';
+
+  @override
+  String get paymentsPaid => 'اتدفع';
+
+  @override
+  String get paymentsLeft => 'باقي';
+
+  @override
+  String get paymentsList => 'الدفعات';
+
+  @override
+  String get paymentsListEmpty => 'مفيش دفعات لسه.';
+
+  @override
+  String get paymentsNoSubscription =>
+      'اللاعب ده معندوش اشتراك لسه. النادي يضيفه من صفحة الاشتراكات.';
+
+  @override
+  String get paymentsCancelledNote =>
+      'الدفعة الملغية بتفضل ظاهرة في السجل، ومابتتحسبش في المدفوع.';
+
+  @override
+  String paymentReceivedBy(String name) {
+    return 'استلمها $name';
+  }
+
+  @override
+  String paymentReceiptNo(int number) {
+    return 'إيصال $number';
+  }
+
+  @override
+  String get paymentOpening => 'رصيد سابق';
+
+  @override
+  String get paymentOpeningHint => 'من قبل ما سجل الدفعات يبدأ';
+
+  @override
+  String paymentCancelledBecause(String reason) {
+    return 'اتلغت: $reason';
+  }
+
+  @override
+  String get paymentReasonDuplicate => 'اتسجلت مرتين بالغلط';
+
+  @override
+  String get paymentReasonAmount => 'المبلغ مكتوب غلط';
+
+  @override
+  String get paymentReasonRefunded => 'الفلوس رجعت للاعب';
+
+  @override
+  String get paymentReasonOther => 'سبب تاني';
+
+  @override
+  String get paymentFormTitle => 'تسجيل دفعة';
+
+  @override
+  String paymentFormOwes(String name, String amount) {
+    return '$name، باقي عليه $amount';
+  }
+
+  @override
+  String get paymentAmount => 'المبلغ (ج.م)';
+
+  @override
+  String get paymentAllLeft => 'كل الباقي';
+
+  @override
+  String get paymentHalfLeft => 'نص الباقي';
+
+  @override
+  String get paymentHintEmpty => 'اكتب المبلغ';
+
+  @override
+  String paymentHintTooMuch(String amount) {
+    return 'المبلغ أكبر من الباقي عليه ($amount)';
+  }
+
+  @override
+  String get paymentHintSettles => 'كده الاشتراك اتدفع بالكامل';
+
+  @override
+  String paymentHintLeaves(String amount) {
+    return 'هيفضل عليه $amount';
+  }
+
+  @override
+  String get paymentMethodLabel => 'طريقة الدفع';
+
+  @override
+  String get paymentDate => 'تاريخ الدفع';
+
+  @override
+  String paymentDateToday(String date) {
+    return '$date (النهارده)';
+  }
+
+  @override
+  String get paymentNote => 'ملاحظة (اختياري)';
+
+  @override
+  String get paymentNoteHint => 'مثلًا: رقم التحويل';
+
+  @override
+  String paymentRecordingAs(String name) {
+    return 'هتتسجل باسمك: $name';
+  }
+
+  @override
+  String get paymentSave => 'احفظ واعمل الإيصال';
+
+  @override
+  String get paymentCancel => 'إلغاء الدفعة';
+
+  @override
+  String get paymentCancelReason => 'سبب الإلغاء';
+
+  @override
+  String get paymentAfterCancel => 'بعد الإلغاء';
+
+  @override
+  String paymentCancelNote(int number) {
+    return 'الدفعة مش هتتمسح. هتفضل في السجل عليها السبب، وإيصال $number هيتكتب عليه \"ملغي\".';
+  }
+
+  @override
+  String get paymentBack => 'رجوع';
+
+  @override
+  String get receiptTitle => 'إيصال دفع';
+
+  @override
+  String get receiptNumber => 'رقم';
+
+  @override
+  String get receiptReceived => 'استلمنا مبلغ';
+
+  @override
+  String get receiptFrom => 'من اللاعب';
+
+  @override
+  String get receiptFor => 'مقابل';
+
+  @override
+  String receiptForPlan(String plan) {
+    return 'اشتراك ($plan)';
+  }
+
+  @override
+  String get receiptPeriod => 'الفترة';
+
+  @override
+  String get receiptDate => 'التاريخ';
+
+  @override
+  String get receiptReceiver => 'استلمها';
+
+  @override
+  String get receiptTotal => 'إجمالي الاشتراك';
+
+  @override
+  String get receiptPaidSoFar => 'اتدفع لحد دلوقتي';
+
+  @override
+  String get receiptCancelled => 'ملغي';
+
+  @override
+  String get receiptWhatsApp => 'ابعته على واتساب';
+
+  @override
+  String get receiptPdfDownload => 'نزّله PDF';
+
+  @override
+  String get receiptPdfShare => 'ابعته أو احفظه PDF';
+
+  @override
+  String get receiptPdfFailed => 'ماقدرناش نجهّز الـ PDF. جرّب تاني.';
+
+  @override
+  String receiptWhatsAppMessage(
+    String name,
+    String amount,
+    String method,
+    String date,
+    int number,
+    String left,
+    String club,
+  ) {
+    return 'أهلاً $name 👋 استلمنا منك $amount ($method) يوم $date. إيصال رقم $number، والباقي على اشتراكك $left. شكراً، $club';
+  }
+
+  @override
+  String get paymentsMine => 'دفعاتي';
+
+  @override
+  String paymentsMinePaid(String paid, String total) {
+    return 'دفعت $paid من $total';
+  }
+
+  @override
+  String get coachPermRecordPayments => 'تسجيل الدفعات';
 }

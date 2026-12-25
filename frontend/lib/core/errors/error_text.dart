@@ -223,6 +223,16 @@ const Map<String, String> _exact = {
   'The name is too long.': 'الاسم طويل جدًا.',
 
   // --------------------------------------------------------- subscriptions
+  'A payment cannot be dated in the future.':
+      'تاريخ الدفعة مينفعش يكون بعد النهارده.',
+  'The payment is more than what is left to pay.':
+      'المبلغ أكبر من الباقي على اللاعب.',
+  'This subscription just changed. Please try again.':
+      'الاشتراك اتغيّر دلوقتي. جرّب تاني.',
+  'Payment not found.': 'الدفعة دي مش موجودة.',
+  'This payment was already cancelled.': 'الدفعة دي ملغية بالفعل.',
+  'Cancel the payments of this subscription before deleting it.':
+      'الاشتراك ده عليه دفعات. الغيها الأول وبعدين احذفه.',
   'This player has no subscription to renew.':
       'اللاعب ده معندوش اشتراك عشان يتجدد.',
   'This player was already reminded today.':

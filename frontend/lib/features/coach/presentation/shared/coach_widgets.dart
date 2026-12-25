@@ -24,6 +24,7 @@ String coachPermissionLabel(AppLocalizations l10n, CoachPermission p) =>
       CoachPermission.removeMembers => l10n.coachPermRemoveMembers,
       CoachPermission.manageTournaments => l10n.coachPermManageTournaments,
       CoachPermission.manageGroups => l10n.coachPermManageGroups,
+      CoachPermission.recordPayments => l10n.coachPermRecordPayments,
     };
 
 /// A round photo with a person/club glyph when there is none.

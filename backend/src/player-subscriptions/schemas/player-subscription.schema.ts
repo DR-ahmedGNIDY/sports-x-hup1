@@ -7,6 +7,66 @@ export enum SubscriptionPlan {
   CUSTOM = 'CUSTOM',
 }
 
+export enum PaymentMethod {
+  CASH = 'CASH',
+  INSTAPAY = 'INSTAPAY',
+  VODAFONE_CASH = 'VODAFONE_CASH',
+  BANK_TRANSFER = 'BANK_TRANSFER',
+}
+
+export enum PaymentCancelReason {
+  DUPLICATE = 'DUPLICATE',
+  WRONG_AMOUNT = 'WRONG_AMOUNT',
+  REFUNDED = 'REFUNDED',
+  OTHER = 'OTHER',
+}
+
+// One amount received, with its receipt. Never edited and never removed: a
+// mistake is cancelled, which keeps the row and takes it out of the total.
+@Schema({ timestamps: false })
+export class SubscriptionPayment {
+  _id: Types.ObjectId;
+
+  @Prop({ required: true, min: 1 })
+  amountMinor: number;
+
+  @Prop({ required: true, enum: PaymentMethod })
+  method: PaymentMethod;
+
+  /** The day it was received, 'YYYY-MM-DD' in the academy's calendar. */
+  @Prop({ required: true })
+  paidOn: string;
+
+  @Prop({ trim: true, maxlength: 200 })
+  note?: string;
+
+  /** The app's own id for the attempt, so a retry records nothing twice. */
+  @Prop({ required: true })
+  requestId: string;
+
+  /** 1, 2, 3… within the club. */
+  @Prop({ required: true })
+  receiptNumber: number;
+
+  @Prop({ type: Types.ObjectId, required: true, ref: 'User' })
+  receivedByUserId: Types.ObjectId;
+
+  /** As it read on the day: a receipt does not change with a profile. */
+  @Prop()
+  receivedByName?: string;
+
+  @Prop({ required: true })
+  createdAt: Date;
+
+  @Prop()
+  cancelledAt?: Date;
+
+  @Prop({ enum: PaymentCancelReason })
+  cancelReason?: PaymentCancelReason;
+}
+export const SubscriptionPaymentSchema =
+  SchemaFactory.createForClass(SubscriptionPayment);
+
 export type PlayerSubscriptionDocument = HydratedDocument<PlayerSubscription>;
 
 // One paid period of a player's training at a club's academy. A renewal is
@@ -39,6 +99,11 @@ export class PlayerSubscription {
   @Prop({ required: true, min: 0, default: 0 })
   paidMinor: number;
 
+  // What was received one by one. `paidMinor` is always their sum (without
+  // the cancelled) plus whatever had been paid before they were recorded.
+  @Prop({ type: [SubscriptionPaymentSchema], default: [] })
+  payments: SubscriptionPayment[];
+
   @Prop({ trim: true, maxlength: 500 })
   notes?: string;
 
@@ -67,3 +132,6 @@ PlayerSubscriptionSchema.index({ endDate: 1 });
 
 // A player's own view, across clubs.
 PlayerSubscriptionSchema.index({ playerUserId: 1, endDate: -1 });
+
+// What a club collected in a month.
+PlayerSubscriptionSchema.index({ clubUserId: 1, 'payments.paidOn': 1 });

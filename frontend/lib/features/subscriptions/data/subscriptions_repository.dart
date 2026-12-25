@@ -10,10 +10,12 @@ import '../../../core/providers/health_check_provider.dart'
     show apiClientProvider;
 import '../../../core/storage/session_storage.dart';
 import '../../../core/storage/session_storage_provider.dart';
+import '../domain/payment.dart';
 import '../domain/subscription.dart';
 
 /// `/club-subscriptions` (the club account) and `/my-subscription` (the
-/// player). Small enough that the data source and repository are one class.
+/// player), and `/club-payments` (the club and the coaches it lets collect —
+/// the API client adds X-Club-Id for a coach). Small enough that the data source and repository are one class.
 class SubscriptionsRepository {
   SubscriptionsRepository(this._client, this._storage, this._ref);
 
@@ -94,6 +96,52 @@ class SubscriptionsRepository {
     _decode(
       await _client.post(
         '/club-subscriptions/players/$playerUserId/remind',
+        headers: headers,
+      ),
+    );
+  });
+
+  Future<ClubPayments> payments(String month) => _authorized((headers) async {
+    final json = _decode(
+      await _client.get('/club-payments?month=$month', headers: headers),
+    );
+    return ClubPayments.fromJson(json! as Map<String, dynamic>);
+  });
+
+  Future<PlayerPayments> playerPayments(String playerUserId) =>
+      _authorized((headers) async {
+        final json = _decode(
+          await _client.get(
+            '/club-payments/players/$playerUserId',
+            headers: headers,
+          ),
+        );
+        return PlayerPayments.fromJson(json! as Map<String, dynamic>);
+      });
+
+  Future<RecordedPayment> recordPayment(
+    String subscriptionId,
+    Map<String, dynamic> body,
+  ) => _authorized((headers) async {
+    final json = _decode(
+      await _client.post(
+        '/club-payments/subscriptions/$subscriptionId',
+        body: body,
+        headers: headers,
+      ),
+    );
+    return RecordedPayment.fromJson(json! as Map<String, dynamic>);
+  });
+
+  Future<void> cancelPayment(
+    String subscriptionId,
+    String paymentId,
+    PaymentCancelReason reason,
+  ) => _authorized((headers) async {
+    _decode(
+      await _client.post(
+        '/club-payments/subscriptions/$subscriptionId/$paymentId/cancel',
+        body: {'reason': reason.wireValue},
         headers: headers,
       ),
     );
