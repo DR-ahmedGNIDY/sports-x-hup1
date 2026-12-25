@@ -4176,4 +4176,131 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get coachPermRecordPayments => 'تسجيل الدفعات';
+
+  @override
+  String get treasuryTitle => 'الخزنة';
+
+  @override
+  String get treasuryAllMonths => 'كل الشهور';
+
+  @override
+  String get treasuryNet => 'صافي الشهر';
+
+  @override
+  String get treasuryYearNet => 'الصافي';
+
+  @override
+  String get treasuryIncomeTotal => 'الإيرادات';
+
+  @override
+  String get treasuryExpenseTotal => 'المصروفات';
+
+  @override
+  String get treasurySpentOn => 'المصروفات راحت فين';
+
+  @override
+  String get treasuryEntries => 'الحركات';
+
+  @override
+  String get treasuryEmpty => 'مفيش حركات في الشهر ده لسه.';
+
+  @override
+  String get treasuryYearEmpty => 'مفيش حركات في السنة دي.';
+
+  @override
+  String get treasurySubscriptions => 'اشتراكات اللاعيبة';
+
+  @override
+  String treasurySubscriptionsHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة، بتتسجل لوحدها',
+      few: '$count دفعات، بتتسجل لوحدها',
+      two: 'دفعتين، بيتسجلوا لوحدهم',
+      one: 'دفعة واحدة، بتتسجل لوحدها',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasuryInOut(String income, String expense) {
+    return 'دخل $income، خرج $expense';
+  }
+
+  @override
+  String get treasuryRecord => 'سجّل مصروف أو إيراد';
+
+  @override
+  String get treasuryNewEntry => 'حركة جديدة';
+
+  @override
+  String get treasuryExpense => 'مصروف';
+
+  @override
+  String get treasuryIncome => 'إيراد';
+
+  @override
+  String get treasuryCategory => 'البند';
+
+  @override
+  String get treasuryMethod => 'الطريقة';
+
+  @override
+  String get treasuryNote => 'ملاحظة';
+
+  @override
+  String get treasuryNoteHint => 'مثلًا: ملعب شهر ديسمبر';
+
+  @override
+  String get treasurySaveExpense => 'احفظ المصروف';
+
+  @override
+  String get treasurySaveIncome => 'احفظ الإيراد';
+
+  @override
+  String get treasuryWrongTitle => 'الحركة دي غلط؟';
+
+  @override
+  String get treasuryWrongBody =>
+      'الغيها واكتب السبب، وسجّلها من جديد. هتفضل ظاهرة في السجل ومش هتتحسب في الصافي.';
+
+  @override
+  String get treasuryCancelHint => 'مثلًا: المبلغ مكتوب غلط';
+
+  @override
+  String get treasuryCancel => 'إلغاء الحركة';
+
+  @override
+  String get treasuryYearPrevious => 'السنة اللي فاتت';
+
+  @override
+  String get treasuryYearNext => 'السنة الجاية';
+
+  @override
+  String get treasuryCatRent => 'إيجار ملعب';
+
+  @override
+  String get treasuryCatSalaries => 'مرتبات';
+
+  @override
+  String get treasuryCatKit => 'ملابس ومعدات';
+
+  @override
+  String get treasuryCatReferees => 'حكام';
+
+  @override
+  String get treasuryCatTransport => 'انتقالات';
+
+  @override
+  String get treasuryCatSponsorship => 'رعاية';
+
+  @override
+  String get treasuryCatKitSales => 'بيع ملابس';
+
+  @override
+  String get treasuryCatDonations => 'تبرعات';
+
+  @override
+  String get treasuryCatOther => 'حاجة تانية';
 }

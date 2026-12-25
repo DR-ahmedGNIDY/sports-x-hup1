@@ -138,6 +138,7 @@ List<AppBranch> _sidebarBranchesFor(UserRole? role) => switch (role) {
     AppBranch.clubTournaments,
     AppBranch.clubSubscriptions,
     AppBranch.clubPayments,
+    AppBranch.clubTreasury,
     AppBranch.clubCoaches,
     AppBranch.calendar,
     AppBranch.search,

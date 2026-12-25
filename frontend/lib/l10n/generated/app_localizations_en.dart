@@ -4216,4 +4216,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachPermRecordPayments => 'Record payments';
+
+  @override
+  String get treasuryTitle => 'Treasury';
+
+  @override
+  String get treasuryAllMonths => 'All months';
+
+  @override
+  String get treasuryNet => 'Net for the month';
+
+  @override
+  String get treasuryYearNet => 'Net';
+
+  @override
+  String get treasuryIncomeTotal => 'Income';
+
+  @override
+  String get treasuryExpenseTotal => 'Expenses';
+
+  @override
+  String get treasurySpentOn => 'Where it was spent';
+
+  @override
+  String get treasuryEntries => 'Entries';
+
+  @override
+  String get treasuryEmpty => 'Nothing recorded this month yet.';
+
+  @override
+  String get treasuryYearEmpty => 'Nothing recorded this year.';
+
+  @override
+  String get treasurySubscriptions => 'Player subscriptions';
+
+  @override
+  String treasurySubscriptionsHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments, added automatically',
+      one: '1 payment, added automatically',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasuryInOut(String income, String expense) {
+    return 'In $income, out $expense';
+  }
+
+  @override
+  String get treasuryRecord => 'Record an expense or income';
+
+  @override
+  String get treasuryNewEntry => 'New entry';
+
+  @override
+  String get treasuryExpense => 'Expense';
+
+  @override
+  String get treasuryIncome => 'Income';
+
+  @override
+  String get treasuryCategory => 'Category';
+
+  @override
+  String get treasuryMethod => 'Method';
+
+  @override
+  String get treasuryNote => 'Note';
+
+  @override
+  String get treasuryNoteHint => 'e.g. December pitch rent';
+
+  @override
+  String get treasurySaveExpense => 'Save expense';
+
+  @override
+  String get treasurySaveIncome => 'Save income';
+
+  @override
+  String get treasuryWrongTitle => 'Is this entry wrong?';
+
+  @override
+  String get treasuryWrongBody =>
+      'Cancel it with a reason and record it again. It stays in the list but no longer counts.';
+
+  @override
+  String get treasuryCancelHint => 'e.g. wrong amount';
+
+  @override
+  String get treasuryCancel => 'Cancel entry';
+
+  @override
+  String get treasuryYearPrevious => 'Previous year';
+
+  @override
+  String get treasuryYearNext => 'Next year';
+
+  @override
+  String get treasuryCatRent => 'Pitch rent';
+
+  @override
+  String get treasuryCatSalaries => 'Salaries';
+
+  @override
+  String get treasuryCatKit => 'Kit and equipment';
+
+  @override
+  String get treasuryCatReferees => 'Referees';
+
+  @override
+  String get treasuryCatTransport => 'Transport';
+
+  @override
+  String get treasuryCatSponsorship => 'Sponsorship';
+
+  @override
+  String get treasuryCatKitSales => 'Kit sales';
+
+  @override
+  String get treasuryCatDonations => 'Donations';
+
+  @override
+  String get treasuryCatOther => 'Other';
 }

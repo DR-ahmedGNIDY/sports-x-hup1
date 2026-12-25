@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -35,6 +36,7 @@ import '../../features/invitations/presentation/player_invitations_page.dart';
 import '../../features/notifications/presentation/notifications_page.dart';
 import '../../features/subscriptions/presentation/payments_pages.dart';
 import '../../features/subscriptions/presentation/subscriptions_pages.dart';
+import '../../features/treasury/presentation/treasury_pages.dart';
 import '../../features/training_groups/presentation/attendance_pages.dart';
 import '../../features/training_groups/presentation/training_group_form_page.dart';
 import '../../features/training_groups/presentation/training_groups_pages.dart';
@@ -129,7 +131,9 @@ bool _isClubRoute(String path) =>
 // Managing a club's coaching staff is the club account's alone.
 // So are its players' subscriptions — they are the club's money.
 bool _isClubOnlyRoute(String path) =>
-    path.startsWith('/club/coaches') || path.startsWith('/club/subscriptions');
+    path.startsWith('/club/coaches') ||
+    path.startsWith('/club/subscriptions') ||
+    path.startsWith('/club/treasury');
 
 bool _isCoachRoute(String path) => path.startsWith('/coach/');
 
@@ -448,6 +452,26 @@ StatefulShellBranch _branchFor(AppBranch branch) {
               ),
             ),
           ),
+        ),
+      ],
+      AppBranch.clubTreasury => [
+        GoRoute(
+          path: '/club/treasury',
+          pageBuilder: (context, state) {
+            final month = state.uri.queryParameters['month'];
+            return fadePage(
+              state: state,
+              child: ClubTreasuryPage(
+                key: ValueKey(month),
+                initialMonth: month,
+              ),
+            );
+          },
+        ),
+        GoRoute(
+          path: '/club/treasury/months',
+          pageBuilder: (context, state) =>
+              slidePage(state: state, child: const TreasuryMonthsPage()),
         ),
       ],
       AppBranch.clubTournaments => [

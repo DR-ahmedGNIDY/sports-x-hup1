@@ -24,6 +24,7 @@ import { CalendarEventsModule } from './calendar-events/calendar-events.module';
 import { CoachesModule } from './coaches/coaches.module';
 import { CoachInvitationsModule } from './coach-invitations/coach-invitations.module';
 import { SiteSettingsModule } from './site-settings/site-settings.module';
+import { ClubTreasuryModule } from './club-treasury/club-treasury.module';
 import { PlayerSubscriptionsModule } from './player-subscriptions/player-subscriptions.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TrainingGroupsModule } from './training-groups/training-groups.module';
@@ -61,6 +62,7 @@ import { TournamentsModule } from './tournaments/tournaments.module';
     SavedPlayersModule,
     ClubPlayersModule,
     PlayerSubscriptionsModule,
+    ClubTreasuryModule,
     TournamentsModule,
     TrainingGroupsModule,
     InvitationsModule,

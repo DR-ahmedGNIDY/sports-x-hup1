@@ -48,5 +48,6 @@ import { SubscriptionPaymentsService } from './subscription-payments.service';
     PlayerSubscriptionsScheduler,
     SubscriptionPaymentsService,
   ],
+  exports: [SubscriptionPaymentsService],
 })
 export class PlayerSubscriptionsModule {}

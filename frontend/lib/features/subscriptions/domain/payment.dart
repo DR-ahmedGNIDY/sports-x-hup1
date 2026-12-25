@@ -2,7 +2,15 @@
 /// (`backend/src/player-subscriptions/`).
 library;
 
+import 'dart:math';
+
 import 'subscription.dart';
+
+/// Identifies one attempt to record money, so a retry is not a second one.
+String newRequestId() => List.generate(
+  32,
+  (_) => Random.secure().nextInt(16).toRadixString(16),
+).join();
 
 enum PaymentMethod {
   cash('CASH'),

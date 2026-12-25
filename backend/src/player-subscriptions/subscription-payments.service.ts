@@ -146,6 +146,39 @@ export class SubscriptionPaymentsService {
     };
   }
 
+  /**
+   * What came in from [from] to [to] ('YYYY-MM', both included), by month.
+   * Balances from before payments were recorded have no date, so they are
+   * in none of them.
+   */
+  async takingsByMonth(clubUserId: string, from: string, to: string) {
+    const inPeriod = { $gte: `${from}-01`, $lte: `${to}-31` };
+    const rows = await this.subscriptionModel.aggregate<{
+      _id: string;
+      totalMinor: number;
+      count: number;
+    }>([
+      { $match: { clubUserId: oid(clubUserId), 'payments.paidOn': inPeriod } },
+      { $unwind: '$payments' },
+      {
+        $match: {
+          'payments.paidOn': inPeriod,
+          'payments.cancelledAt': { $exists: false },
+        },
+      },
+      {
+        $group: {
+          _id: { $substrCP: ['$payments.paidOn', 0, 7] },
+          totalMinor: { $sum: '$payments.amountMinor' },
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+    return new Map(
+      rows.map(({ _id, totalMinor, count }) => [_id, { totalMinor, count }]),
+    );
+  }
+
   /** One player's periods and payments, as whoever collects sees them. */
   async player(actor: ClubActor, playerUserId: string) {
     const [detail, context] = await Promise.all([

@@ -52,7 +52,9 @@ String _byStatus(int? statusCode) => switch (statusCode) {
 
 final List<(RegExp, String Function(RegExpMatch))> _patterns = [
   (
-    RegExp(r'^(?:A |An )?(?:PHOTO|VIDEO|photo|video|post image|store image|club logo)? ?(?:upload )?must be one of: (.+)\.$'),
+    RegExp(
+      r'^(?:A |An )?(?:PHOTO|VIDEO|photo|video|post image|store image|club logo)? ?(?:upload )?must be one of: (.+)\.$',
+    ),
     (m) => 'نوع الملف مش مدعوم. الأنواع المسموحة: ${m[1]}.',
   ),
   (
@@ -91,10 +93,7 @@ final List<(RegExp, String Function(RegExpMatch))> _patterns = [
     RegExp(r"^You've reached the maximum number of (\w[\w ]*) \((\d+)\)\.$"),
     (m) => 'وصلت للحد الأقصى (${m[2]}).',
   ),
-  (
-    RegExp(r'^Unknown sport "(.*)"\.$'),
-    (m) => 'الرياضة "${m[1]}" مش معروفة.',
-  ),
+  (RegExp(r'^Unknown sport "(.*)"\.$'), (m) => 'الرياضة "${m[1]}" مش معروفة.'),
   (
     RegExp(r'^Unknown category "(.*)" for sport "(.*)"\.$'),
     (m) => 'التصنيف "${m[1]}" مش موجود في رياضة "${m[2]}".',
@@ -109,13 +108,11 @@ const Map<String, String> _exact = {
   // ---------------------------------------------------------------- app
   'Could not reach the server. Check your connection.':
       'مش قادرين نوصل للسيرفر. اتأكد من الإنترنت.',
-  'The server took too long to respond.':
-      'السيرفر اتأخر في الرد. جرّب تاني.',
+  'The server took too long to respond.': 'السيرفر اتأخر في الرد. جرّب تاني.',
   'You are not signed in.': 'إنت مش مسجّل دخول.',
   'This account type is not supported in this app.':
       'نوع الحساب ده مش مدعوم في التطبيق.',
-  'Something went wrong. Please try again.':
-      'حصلت مشكلة. جرّب تاني بعد شوية.',
+  'Something went wrong. Please try again.': 'حصلت مشكلة. جرّب تاني بعد شوية.',
 
   // ------------------------------------------------------ auth & account
   'Invalid credentials.': 'البيانات اللي دخلتها غلط.',
@@ -129,13 +126,11 @@ const Map<String, String> _exact = {
       'فيه حساب مسجّل بالإيميل ده بالفعل.',
   'An account with this phone number already exists.':
       'فيه حساب مسجّل برقم الموبايل ده بالفعل.',
-  'Admin accounts cannot be self-deleted.':
-      'حساب الأدمن مينفعش يتمسح من هنا.',
+  'Admin accounts cannot be self-deleted.': 'حساب الأدمن مينفعش يتمسح من هنا.',
   'User not found.': 'المستخدم مش موجود.',
   'phone must be 6-14 digits, without a leading 0 or dial code.':
       'رقم الموبايل لازم يكون من 6 لـ 14 رقم، من غير صفر في الأول ومن غير كود الدولة.',
-  'phone must be a valid Egyptian mobile number.':
-      'اكتب رقم موبايل مصري صحيح.',
+  'phone must be a valid Egyptian mobile number.': 'اكتب رقم موبايل مصري صحيح.',
   'number must be digits, optionally starting with +.':
       'الرقم لازم يكون أرقام بس، وممكن يبدأ بـ +.',
   'whatsappNumber must be digits, optionally starting with +.':
@@ -146,8 +141,7 @@ const Map<String, String> _exact = {
       'معندكش صلاحية تعمل ده في النادي ده. اطلب من النادي يفعّلها لك من صفحة المدربين.',
   'You do not have access to this club.': 'معندكش صلاحية على النادي ده.',
   'You do not have access to this resource.': 'معندكش صلاحية تفتح ده.',
-  'You do not have access to this comment.':
-      'معندكش صلاحية على التعليق ده.',
+  'You do not have access to this comment.': 'معندكش صلاحية على التعليق ده.',
   'Only a moderator can change a post’s visibility.':
       'المشرف بس اللي يقدر يخفي أو يظهر المنشور.',
   'You can only delete your own posts.': 'تقدر تمسح منشوراتك إنت بس.',
@@ -229,6 +223,12 @@ const Map<String, String> _exact = {
       'المبلغ أكبر من الباقي على اللاعب.',
   'This subscription just changed. Please try again.':
       'الاشتراك اتغيّر دلوقتي. جرّب تاني.',
+  'An entry cannot be dated in the future.':
+      'مينفعش تسجّل حركة بتاريخ لسه ماجاش.',
+  'This category does not belong to this kind of entry.':
+      'البند ده مش مناسب لنوع الحركة. اختار بند تاني.',
+  'Entry not found.': 'الحركة دي مش موجودة.',
+  'This entry was already cancelled.': 'الحركة دي ملغية بالفعل.',
   'Payment not found.': 'الدفعة دي مش موجودة.',
   'This payment was already cancelled.': 'الدفعة دي ملغية بالفعل.',
   'Cancel the payments of this subscription before deleting it.':
@@ -270,11 +270,12 @@ const Map<String, String> _exact = {
   'A participant cannot play itself.': 'المشارك مينفعش يلعب قدام نفسه.',
   'Both sides must be participants in this tournament.':
       'الطرفين لازم يكونوا مشاركين في البطولة دي.',
-  'Both sides must be in the same group.': 'الطرفين لازم يكونوا في نفس المجموعة.',
-  'Both sides of this match are not set yet.':
-      'طرفين المباراة دي لسه متحددوش.',
+  'Both sides must be in the same group.':
+      'الطرفين لازم يكونوا في نفس المجموعة.',
+  'Both sides of this match are not set yet.': 'طرفين المباراة دي لسه متحددوش.',
   'Generate the schedule first.': 'اعمل جدول المباريات الأول.',
-  'Groups need at least two groups.': 'نظام المجموعات محتاج مجموعتين على الأقل.',
+  'Groups need at least two groups.':
+      'نظام المجموعات محتاج مجموعتين على الأقل.',
   'Results are already in. Clear them before regenerating the schedule.':
       'فيه نتايج متسجلة. امسحها الأول قبل ما تعمل الجدول من جديد.',
   'Clear the match results before deleting the schedule.':

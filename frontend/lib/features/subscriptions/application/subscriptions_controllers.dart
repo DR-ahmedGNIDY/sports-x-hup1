@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../treasury/application/treasury_providers.dart';
 import '../data/subscriptions_repository.dart';
 import '../domain/payment.dart';
 import '../domain/subscription.dart';
@@ -48,4 +49,5 @@ void refreshPlayerSubscriptions(WidgetRef ref, String playerUserId) {
   ref.invalidate(clubSubscriptionsProvider);
   ref.invalidate(clubPaymentsProvider);
   ref.invalidate(playerPaymentsProvider(playerUserId));
+  refreshTreasury(ref);
 }

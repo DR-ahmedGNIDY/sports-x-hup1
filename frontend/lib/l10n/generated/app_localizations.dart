@@ -7693,6 +7693,234 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تسجيل الدفعات'**
   String get coachPermRecordPayments;
+
+  /// No description provided for @treasuryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخزنة'**
+  String get treasuryTitle;
+
+  /// No description provided for @treasuryAllMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الشهور'**
+  String get treasuryAllMonths;
+
+  /// No description provided for @treasuryNet.
+  ///
+  /// In ar, this message translates to:
+  /// **'صافي الشهر'**
+  String get treasuryNet;
+
+  /// No description provided for @treasuryYearNet.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصافي'**
+  String get treasuryYearNet;
+
+  /// No description provided for @treasuryIncomeTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإيرادات'**
+  String get treasuryIncomeTotal;
+
+  /// No description provided for @treasuryExpenseTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروفات'**
+  String get treasuryExpenseTotal;
+
+  /// No description provided for @treasurySpentOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصروفات راحت فين'**
+  String get treasurySpentOn;
+
+  /// No description provided for @treasuryEntries.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحركات'**
+  String get treasuryEntries;
+
+  /// No description provided for @treasuryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حركات في الشهر ده لسه.'**
+  String get treasuryEmpty;
+
+  /// No description provided for @treasuryYearEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش حركات في السنة دي.'**
+  String get treasuryYearEmpty;
+
+  /// No description provided for @treasurySubscriptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشتراكات اللاعيبة'**
+  String get treasurySubscriptions;
+
+  /// No description provided for @treasurySubscriptionsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{دفعة واحدة، بتتسجل لوحدها} =2{دفعتين، بيتسجلوا لوحدهم} few{{count} دفعات، بتتسجل لوحدها} other{{count} دفعة، بتتسجل لوحدها}}'**
+  String treasurySubscriptionsHint(int count);
+
+  /// No description provided for @treasuryInOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل {income}، خرج {expense}'**
+  String treasuryInOut(String income, String expense);
+
+  /// No description provided for @treasuryRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل مصروف أو إيراد'**
+  String get treasuryRecord;
+
+  /// No description provided for @treasuryNewEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركة جديدة'**
+  String get treasuryNewEntry;
+
+  /// No description provided for @treasuryExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصروف'**
+  String get treasuryExpense;
+
+  /// No description provided for @treasuryIncome.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيراد'**
+  String get treasuryIncome;
+
+  /// No description provided for @treasuryCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'البند'**
+  String get treasuryCategory;
+
+  /// No description provided for @treasuryMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطريقة'**
+  String get treasuryMethod;
+
+  /// No description provided for @treasuryNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة'**
+  String get treasuryNote;
+
+  /// No description provided for @treasuryNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا: ملعب شهر ديسمبر'**
+  String get treasuryNoteHint;
+
+  /// No description provided for @treasurySaveExpense.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ المصروف'**
+  String get treasurySaveExpense;
+
+  /// No description provided for @treasurySaveIncome.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ الإيراد'**
+  String get treasurySaveIncome;
+
+  /// No description provided for @treasuryWrongTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحركة دي غلط؟'**
+  String get treasuryWrongTitle;
+
+  /// No description provided for @treasuryWrongBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الغيها واكتب السبب، وسجّلها من جديد. هتفضل ظاهرة في السجل ومش هتتحسب في الصافي.'**
+  String get treasuryWrongBody;
+
+  /// No description provided for @treasuryCancelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلًا: المبلغ مكتوب غلط'**
+  String get treasuryCancelHint;
+
+  /// No description provided for @treasuryCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الحركة'**
+  String get treasuryCancel;
+
+  /// No description provided for @treasuryYearPrevious.
+  ///
+  /// In ar, this message translates to:
+  /// **'السنة اللي فاتت'**
+  String get treasuryYearPrevious;
+
+  /// No description provided for @treasuryYearNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'السنة الجاية'**
+  String get treasuryYearNext;
+
+  /// No description provided for @treasuryCatRent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيجار ملعب'**
+  String get treasuryCatRent;
+
+  /// No description provided for @treasuryCatSalaries.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتبات'**
+  String get treasuryCatSalaries;
+
+  /// No description provided for @treasuryCatKit.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملابس ومعدات'**
+  String get treasuryCatKit;
+
+  /// No description provided for @treasuryCatReferees.
+  ///
+  /// In ar, this message translates to:
+  /// **'حكام'**
+  String get treasuryCatReferees;
+
+  /// No description provided for @treasuryCatTransport.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتقالات'**
+  String get treasuryCatTransport;
+
+  /// No description provided for @treasuryCatSponsorship.
+  ///
+  /// In ar, this message translates to:
+  /// **'رعاية'**
+  String get treasuryCatSponsorship;
+
+  /// No description provided for @treasuryCatKitSales.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيع ملابس'**
+  String get treasuryCatKitSales;
+
+  /// No description provided for @treasuryCatDonations.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبرعات'**
+  String get treasuryCatDonations;
+
+  /// No description provided for @treasuryCatOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاجة تانية'**
+  String get treasuryCatOther;
 }
 
 class _AppLocalizationsDelegate

@@ -96,6 +96,12 @@ enum AppBranch {
     icon: Icons.payments_outlined,
     selectedIcon: Icons.payments,
   ),
+  // The club's money in and out (club account only).
+  clubTreasury(
+    rootPath: '/club/treasury',
+    icon: Icons.account_balance_wallet_outlined,
+    selectedIcon: Icons.account_balance_wallet,
+  ),
   // A club's coaching staff and their permissions (club account only).
   clubCoaches(
     rootPath: '/club/coaches',
@@ -210,6 +216,7 @@ enum AppBranch {
     clubCoaches => l10n.clubCoachesTitle,
     clubSubscriptions => l10n.subscriptionsTitle,
     clubPayments => l10n.paymentsTitle,
+    clubTreasury => l10n.treasuryTitle,
     coachProfile => l10n.coachMyCvNav,
     coachClubs => l10n.coachMyClubsTitle,
     search => l10n.mobileSearchNavLabel,
@@ -327,13 +334,14 @@ final Map<String, AppRouteMeta> _routeMeta = {
     title: (l10n) => l10n.groupNew,
     parentPath: AppBranch.clubGroups.rootPath,
   ),
-  '/player/attendance': AppRouteMeta(
-    title: (l10n) => l10n.myAttendanceTitle,
-  ),
-  '/club/subscriptions': AppRouteMeta(
-    title: (l10n) => l10n.subscriptionsTitle,
-  ),
+  '/player/attendance': AppRouteMeta(title: (l10n) => l10n.myAttendanceTitle),
+  '/club/subscriptions': AppRouteMeta(title: (l10n) => l10n.subscriptionsTitle),
   '/club/payments': AppRouteMeta(title: (l10n) => l10n.paymentsTitle),
+  '/club/treasury': AppRouteMeta(title: (l10n) => l10n.treasuryTitle),
+  '/club/treasury/months': AppRouteMeta(
+    title: (l10n) => l10n.treasuryAllMonths,
+    parentPath: AppBranch.clubTreasury.rootPath,
+  ),
   '/player/subscription': AppRouteMeta(
     title: (l10n) => l10n.mySubscriptionTitle,
   ),
@@ -536,6 +544,7 @@ List<AppBranch> overflowBranchesFor(UserRole? role) {
       AppBranch.clubTournaments,
       AppBranch.clubSubscriptions,
       AppBranch.clubPayments,
+      AppBranch.clubTreasury,
       AppBranch.clubCoaches,
       AppBranch.clubInvitations,
       AppBranch.savedPlayers,

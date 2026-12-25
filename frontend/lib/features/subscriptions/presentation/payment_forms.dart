@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,10 +81,7 @@ class _PaymentFormState extends ConsumerState<_PaymentForm> {
 
   /// One per opened form: saving again after a lost connection sends the
   /// same one, and the server answers with the payment it already has.
-  final _requestId = List.generate(
-    32,
-    (_) => Random.secure().nextInt(16).toRadixString(16),
-  ).join();
+  final _requestId = newRequestId();
 
   @override
   void dispose() {
